@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate 3 publication-grade quantitative vector PDF figures for:
-  "Pure-Kernel Lean 4 Certification and Exact Minimum-Distance World Records
-   for Strict Weight-6 CSS Quantum LDPC Codes"
+Generate 3 publication-grade quantitative vector PDF figures (v1.1.0) for:
+  "Pure-Kernel Lean 4 Certification and Exact-Distance Strict Weight-6
+   CSS Quantum LDPC Codes"
 
 Reads verified code parameters directly from data/manifest.json and data/*.json
-plus the December 2026 global CSS w<=6 Pareto baseline snapshot.
+plus the live December 17, 2026 unitaryfoundation/qldpc-challenge (ddfbca85fb8b)
+CSS w<=6 Pareto frontier WITH accurate certs/*.json exact-distance status
+(81/103 exact-certified, 22/103 upper-bound only).
 """
 
 import json
@@ -31,7 +33,7 @@ plt.rcParams.update({
     "axes.labelsize": 10.0,
     "xtick.labelsize": 8.8,
     "ytick.labelsize": 8.8,
-    "legend.fontsize": 8.2,
+    "legend.fontsize": 7.8,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
@@ -40,9 +42,37 @@ plt.rcParams.update({
     "grid.linewidth": 0.6,
 })
 
-# Prior December 2026 global CSS w<=6 Pareto frontier for n in [36, 216]
-# Tuples: (n, k, d, w, is_exact_in_prior_db)
-PRIOR_PARETO_DEC2026 = [(36, 2, 7, 6, False), (36, 4, 6, 5, False), (36, 14, 4, 6, False), (40, 2, 8, 6, False), (40, 6, 5, 6, True), (42, 6, 6, 6, False), (44, 4, 7, 6, False), (45, 8, 5, 6, False), (48, 2, 9, 6, False), (48, 4, 8, 6, False), (48, 8, 6, 6, False), (50, 16, 4, 6, False), (53, 9, 5, 6, False), (54, 6, 7, 6, False), (54, 20, 4, 6, False), (56, 2, 10, 6, False), (56, 6, 8, 6, False), (59, 10, 5, 6, False), (60, 4, 9, 6, False), (60, 22, 4, 6, False), (62, 10, 6, 6, False), (66, 4, 10, 6, False), (68, 2, 11, 6, False), (69, 12, 5, 6, False), (70, 8, 7, 6, False), (72, 6, 9, 6, False), (72, 8, 8, 6, True), (72, 12, 6, 6, True), (76, 2, 12, 6, False), (80, 6, 10, 6, False), (80, 18, 5, 5, False), (84, 4, 11, 6, False), (88, 4, 12, 6, False), (88, 8, 9, 6, False), (90, 8, 10, 6, True), (90, 10, 7, 6, False), (92, 2, 13, 6, False), (96, 6, 11, 6, False), (96, 17, 6, 6, False), (96, 34, 4, 6, False), (98, 6, 12, 6, True), (100, 2, 14, 6, False), (100, 20, 7, 6, False), (112, 4, 13, 6, False), (112, 12, 8, 6, False), (114, 4, 14, 6, False), (116, 2, 15, 6, False), (119, 34, 5, 6, False), (119, 37, 4, 6, False), (120, 8, 12, 6, False), (120, 24, 8, 6, False), (122, 10, 11, 6, False), (124, 6, 13, 6, False), (124, 10, 12, 6, False), (124, 12, 9, 6, False), (126, 6, 14, 6, False), (126, 12, 10, 6, True), (128, 2, 16, 6, False), (142, 2, 17, 6, False), (143, 4, 15, 6, False), (143, 12, 11, 6, False), (144, 4, 16, 6, False), (144, 12, 12, 6, True), (150, 30, 8, 6, False), (150, 32, 6, 5, False), (152, 6, 15, 6, False), (154, 6, 16, 6, False), (156, 8, 13, 6, False), (156, 39, 4, 6, False), (158, 38, 5, 6, False), (160, 2, 18, 6, False), (160, 8, 14, 6, True), (160, 36, 6, 6, False), (160, 40, 4, 6, False), (166, 10, 13, 6, False), (167, 14, 10, 6, False), (167, 16, 9, 6, False), (168, 4, 18, 6, False), (168, 10, 14, 6, False), (168, 16, 10, 6, False), (176, 44, 4, 6, False), (178, 2, 19, 6, False), (179, 8, 15, 6, False), (179, 66, 4, 6, False), (180, 6, 17, 6, False), (180, 8, 16, 6, False), (180, 40, 5, 6, False), (182, 6, 18, 6, False), (184, 64, 5, 6, False), (185, 65, 5, 6, False), (186, 64, 6, 6, False), (191, 12, 13, 6, False), (191, 16, 11, 6, False), (191, 33, 7, 6, False), (192, 2, 20, 6, False), (192, 12, 14, 6, False), (192, 16, 12, 6, False), (192, 33, 8, 6, False), (196, 28, 10, 6, False), (202, 2, 21, 6, False), (204, 4, 20, 6, False), (209, 10, 15, 6, False), (210, 10, 16, 6, False), (216, 8, 18, 6, False)]
+# Live December 17, 2026 unitaryfoundation/qldpc-challenge (commit ddfbca85fb8b)
+# CSS w<=6, d>=4, 36<=n<=216 Pareto frontier (103 distinct (n,k,d) triples):
+# Tuples: (n, k, d, min_w, has_exact_cert_in_certs_dir) -> 81 exact, 22 upper-bound only.
+PRIOR_PARETO_DEC2026 = [
+    (36, 4, 6, 5, True), (36, 14, 4, 6, True), (37, 1, 7, 6, True), (40, 2, 8, 6, True),
+    (40, 6, 5, 6, True), (42, 6, 6, 6, True), (44, 4, 7, 6, True), (45, 8, 5, 6, False),
+    (48, 4, 8, 6, True), (48, 8, 6, 6, True), (50, 2, 9, 6, True), (50, 16, 4, 6, True),
+    (53, 9, 5, 6, True), (54, 6, 7, 6, True), (54, 20, 4, 6, True), (56, 2, 10, 6, True),
+    (56, 6, 8, 6, True), (59, 10, 5, 6, False), (60, 4, 9, 6, True), (60, 22, 4, 6, True),
+    (62, 10, 6, 6, True), (66, 4, 10, 6, True), (68, 2, 11, 6, True), (69, 12, 5, 6, False),
+    (70, 8, 7, 6, True), (72, 6, 9, 6, True), (72, 8, 8, 6, True), (72, 12, 6, 6, True),
+    (76, 2, 12, 6, True), (80, 6, 10, 6, True), (80, 18, 5, 5, True), (84, 4, 11, 6, True),
+    (88, 4, 12, 6, True), (88, 8, 9, 6, False), (90, 8, 10, 6, True), (90, 10, 7, 6, True),
+    (92, 2, 13, 6, True), (96, 6, 11, 6, False), (96, 17, 6, 6, True), (96, 34, 4, 6, True),
+    (98, 6, 12, 6, True), (100, 2, 14, 6, True), (100, 20, 7, 6, True), (112, 4, 13, 6, True),
+    (112, 12, 8, 6, True), (114, 4, 14, 6, True), (116, 2, 15, 6, True), (119, 34, 5, 6, True),
+    (119, 37, 4, 6, True), (120, 8, 12, 6, True), (120, 24, 8, 6, True), (122, 10, 11, 6, False),
+    (124, 6, 13, 6, False), (124, 10, 12, 6, True), (124, 12, 9, 6, False), (126, 6, 14, 6, True),
+    (126, 12, 10, 6, True), (128, 2, 16, 6, True), (142, 2, 17, 6, True), (143, 4, 15, 6, False),
+    (143, 12, 11, 6, False), (144, 4, 16, 6, True), (144, 12, 12, 6, True), (150, 30, 8, 6, True),
+    (150, 32, 6, 5, True), (152, 6, 15, 6, False), (154, 6, 16, 6, True), (156, 39, 4, 6, False),
+    (158, 38, 5, 6, True), (160, 8, 14, 6, True), (160, 36, 6, 6, True), (160, 40, 4, 6, True),
+    (166, 2, 18, 6, True), (166, 10, 13, 6, False), (167, 14, 10, 6, False), (167, 16, 9, 6, False),
+    (168, 4, 18, 6, False), (168, 10, 14, 6, True), (168, 16, 10, 6, True), (176, 44, 4, 6, True),
+    (178, 2, 19, 6, True), (179, 8, 15, 6, False), (179, 66, 4, 6, False), (180, 6, 17, 6, False),
+    (180, 8, 16, 6, True), (180, 40, 5, 6, True), (182, 6, 18, 6, True), (184, 64, 5, 6, True),
+    (185, 65, 5, 6, True), (186, 64, 6, 6, True), (191, 12, 13, 6, False), (191, 16, 11, 6, False),
+    (191, 33, 7, 6, True), (192, 2, 20, 6, True), (192, 12, 14, 6, True), (192, 16, 12, 6, True),
+    (192, 33, 8, 6, True), (196, 28, 10, 6, True), (202, 2, 21, 6, True), (204, 4, 20, 6, True),
+    (209, 10, 15, 6, True), (210, 10, 16, 6, True), (216, 8, 18, 6, False),
+]
 
 # IBM Nature 2024 Bivariate Bicycle strict w=6 benchmarks (Bravyi et al., Nature 627, 2024)
 IBM_BB_2024 = [
@@ -72,7 +102,7 @@ BENCHMARK_TIMINGS = {
     "16_bga_90_24_4":        {"nodes_orb": 9 + 9,               "c99_orb": 0.1,    "c99_nosym": 0.2,    "julia": 0.15,   "python": 0.3,   "milp": 8.0,    "lean_exact": True},
     "17_bga_150_40_4":       {"nodes_orb": 9 + 9,               "c99_orb": 0.1,    "c99_nosym": 0.2,    "julia": 0.15,   "python": 0.3,   "milp": 9.0,    "lean_exact": True},
     "18_pp_196_28_10":       {"nodes_orb": 104910 + 121598,     "c99_orb": 12.0,   "c99_nosym": 150.0,  "julia": 10.0,   "python": 470.0, "milp": None,   "lean_exact": False},
-    "19_lp22_192_12_14":     {"nodes_orb": 4404220 + 5516224,   "c99_orb": 689.0,  "c99_nosym": None,   "julia": 579.0,  "python": None,  "milp": None,   "lean_exact": False},
+    "19_lp22_192_12_14":     {"nodes_orb": 4404220 + 5516224,   "c99_orb": 689.0,  "c99_nosym": None,   "julia": 428.0,  "python": None,  "milp": None,   "lean_exact": False},
     "20_bga_210_10_16":      {"nodes_orb": 25139825 + 24680816, "c99_orb": 3286.0, "c99_nosym": None,   "julia": 4116.0, "python": None,  "milp": None,   "lean_exact": False},
     "21_lp22_192_16_12":     {"nodes_orb": 183480 + 172527,     "c99_orb": 21.0,   "c99_nosym": 405.0,  "julia": 88.0,   "python": None,  "milp": None,   "lean_exact": False},
     "22_lp22_168_10_14":     {"nodes_orb": 20021625 + 21589393, "c99_orb": 3002.0, "c99_nosym": 3673.0, "julia": 3372.0, "python": None,  "milp": None,   "lean_exact": False},
@@ -93,20 +123,20 @@ def load_records():
 
 
 def make_fig1_pareto(recs):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.15), gridspec_kw={"width_ratios": [1.22, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.25), gridspec_kw={"width_ratios": [1.24, 1.0]})
 
     prior_ub = [p for p in PRIOR_PARETO_DEC2026 if not p[4]]
     prior_ex = [p for p in PRIOR_PARETO_DEC2026 if p[4]]
 
     ax1.scatter(
         [p[0] for p in prior_ub], [p[1] * p[2]**2 / p[0] for p in prior_ub],
-        c="#A8B2BD", s=24, alpha=0.68, marker="o", edgecolors="#6B7682", linewidths=0.45,
-        label="Dec 2026 frontier (upper bound only)", zorder=2,
+        c="#B0BAC5", s=24, alpha=0.72, marker="o", edgecolors="#636E7B", linewidths=0.45,
+        label=f"Dec 2026 frontier: upper bound only ({len(prior_ub)})", zorder=2,
     )
     ax1.scatter(
         [p[0] for p in prior_ex], [p[1] * p[2]**2 / p[0] for p in prior_ex],
-        c="#56B4E9", s=34, alpha=0.85, marker="s", edgecolors="#1F5F8B", linewidths=0.6,
-        label="Dec 2026 frontier (prior exact)", zorder=3,
+        c="#56B4E9", s=30, alpha=0.82, marker="s", edgecolors="#1F5F8B", linewidths=0.55,
+        label=f"Dec 2026 frontier: prior certs/ exact ({len(prior_ex)})", zorder=3,
     )
 
     env_pts = sorted([(p[0], p[1] * p[2]**2 / p[0]) for p in PRIOR_PARETO_DEC2026], key=lambda x: (x[0], -x[1]))
@@ -125,71 +155,80 @@ def make_fig1_pareto(recs):
         label="IBM Nature 2024 BB codes (w = 6)", zorder=5,
     )
 
-    new_recs = [r for r in recs if r["category"] == "new_w6_record"]
-    landmarks = [r for r in recs if r["category"] == "first_exact_certified_landmark"]
+    frontier_recs = [r for r in recs if r["category"] == "connected_frontier_code"]
+    decomp_recs = [r for r in recs if r["category"] == "decomposable_benchmark"]
+    landmarks = [r for r in recs if r["category"] == "landmark_recertified"]
 
+    ax1.scatter(
+        [r["n"] for r in decomp_recs], [r["k"] * r["d"]**2 / r["n"] for r in decomp_recs],
+        facecolors="none", edgecolors="#555E68", s=62, marker="d", linewidths=1.2,
+        label="Decomposable Lean 4 benchmarks (2, non-Pareto)", zorder=5,
+    )
     ax1.scatter(
         [r["n"] for r in landmarks], [r["k"] * r["d"]**2 / r["n"] for r in landmarks],
         c="#009E73", s=74, marker="^", edgecolors="#004D38", linewidths=0.7,
-        label="First exact-certified landmarks (7 codes)", zorder=6,
+        label="Re-certified landmarks & novel LP2x2 (7)", zorder=6,
     )
     ax1.scatter(
-        [r["n"] for r in new_recs], [r["k"] * r["d"]**2 / r["n"] for r in new_recs],
-        c="#D55E00", s=118, marker="*", edgecolors="#6E2C00", linewidths=0.6,
-        label="New exact-proved w = 6 records (17 codes)", zorder=7,
+        [r["n"] for r in frontier_recs], [r["k"] * r["d"]**2 / r["n"] for r in frontier_recs],
+        c="#D55E00", s=120, marker="*", edgecolors="#6E2C00", linewidths=0.6,
+        label="Connected direct-sum non-dom. frontier (15)", zorder=7,
     )
 
     callouts_a = [
-        (210, 14.2857, "[[210,30,10]]", (215, 15.22), "right", "#B84700", True),
-        (196, 14.2857, "[[196,28,10]]", (175, 15.10), "right", "#007A59", False),
-        (192, 12.2500, "[[192,12,14]]", (177, 13.55), "right", "#007A59", False),
-        (144, 12.0000, "IBM Gross\n[[144,12,12]]", (141, 13.02), "center", "#003E74", False),
-        (154, 11.5714, "[[154,22,9]]", (147, 10.35), "right", "#B84700", True),
-        (182, 11.5714, "[[168,24,9]], [[182,26,9]]", (184, 9.65), "center", "#B84700", True),
-        (216, 10.9630, "[[216,37,8]]", (220, 8.65), "right", "#B84700", True),
+        (210, 14.2857, "[[210,30,10]] (kd²/n=14.29)", (219, 15.52), "right", "#B84700", True),
+        (196, 14.2857, "[[196,28,10]]", (166, 15.10), "right", "#007A59", False),
+        (192, 12.2500, "[[192,12,14]] (girth 8!)", (183, 13.78), "right", "#007A59", True),
+        (144, 12.0000, "IBM Gross\n[[144,12,12]]", (134, 12.70), "right", "#003E74", False),
+        (154, 11.5714, "[[154,22,9]]", (145, 10.35), "right", "#B84700", True),
+        (182, 11.5714, "[[168,24,9]], [[182,26,9]]", (184, 9.55), "center", "#B84700", True),
+        (216, 10.9630, "[[216,37,8]]", (221, 8.65), "right", "#B84700", True),
         (112, 9.1429,  "[[112,16,8]]", (102, 10.45), "right", "#B84700", True),
         (84,  7.0000,  "[[84,12,7]]", (68, 8.35), "right", "#B84700", True),
-        (80,  7.2000,  "[[80,16,6]]", (62, 7.15), "right", "#B84700", True),
-        (130, 7.2000,  "[[110..140, n/5, 6]]", (134, 5.72), "center", "#B84700", True),
-        (70,  5.0000,  "[[70,14,5]]", (53, 5.15), "right", "#B84700", True),
-        (150, 4.2667,  "[[150,40,4]]", (166, 3.85), "left", "#B84700", True),
-        (90,  4.2667,  "[[90,24,4]]", (96, 3.05), "left", "#B84700", True),
+        (80,  7.2000,  "[[80,16,6]]", (62, 7.10), "right", "#B84700", True),
+        (130, 7.2000,  "[[110..140, n/5, 6]]", (134, 5.75), "center", "#B84700", True),
+        (70,  5.0000,  "[[70,14,5]]", (57, 4.90), "right", "#B84700", True),
+        (150, 4.2667,  "[[90,24,4]], [[150,40,4]] (bench.)", (152, 3.05), "center", "#555E68", False),
     ]
     for x, y, txt, (tx, ty), ha, col, bold in callouts_a:
         ax1.annotate(
             txt, xy=(x, y), xytext=(tx, ty), ha=ha, va="center",
-            fontsize=7.5, fontweight="bold" if bold else "normal", color=col,
+            fontsize=7.3, fontweight="bold" if bold else "normal", color=col,
             arrowprops=dict(arrowstyle="-", color=col, lw=0.65, alpha=0.75, shrinkA=1, shrinkB=3),
             zorder=8,
         )
 
     ax1.set_xlim(30, 226)
-    ax1.set_ylim(2.2, 16.2)
+    ax1.set_ylim(2.2, 16.5)
     ax1.set_xlabel("Physical qubits $n$")
     ax1.set_ylabel("Encoding efficiency $k d^2 / n$")
-    ax1.set_title("(a) Global Strict $w \\leq 6$ CSS qLDPC Frontier ($n \\leq 216$)", pad=8, fontweight="bold")
-    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD2D9")
+    ax1.set_title("(a) Live Dec 2026 Strict $w \\leq 6$ CSS Frontier ($n \\leq 216$)", pad=8, fontweight="bold")
+    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.93, edgecolor="#CBD2D9", fontsize=7.1)
 
     # Panel (b)
     ax2.scatter(
         [p[1] for p in prior_ub], [p[2] for p in prior_ub],
-        c="#A8B2BD", s=22, alpha=0.62, marker="o", edgecolors="#6B7682", linewidths=0.4, zorder=2,
+        c="#B0BAC5", s=22, alpha=0.65, marker="o", edgecolors="#636E7B", linewidths=0.4, zorder=2,
     )
     ax2.scatter(
         [p[1] for p in prior_ex], [p[2] for p in prior_ex],
-        c="#56B4E9", s=30, alpha=0.82, marker="s", edgecolors="#1F5F8B", linewidths=0.55, zorder=3,
+        c="#56B4E9", s=28, alpha=0.80, marker="s", edgecolors="#1F5F8B", linewidths=0.5, zorder=3,
     )
     ax2.scatter(
         [p[1] for p in IBM_BB_2024], [p[2] for p in IBM_BB_2024],
         c="#003E74", s=64, marker="D", edgecolors="white", linewidths=0.7, zorder=5,
     )
     ax2.scatter(
+        [r["k"] for r in decomp_recs], [r["d"] for r in decomp_recs],
+        facecolors="none", edgecolors="#555E68", s=58, marker="d", linewidths=1.15, zorder=5,
+    )
+    ax2.scatter(
         [r["k"] for r in landmarks], [r["d"] for r in landmarks],
         c="#009E73", s=70, marker="^", edgecolors="#004D38", linewidths=0.7, zorder=6,
     )
     ax2.scatter(
-        [r["k"] for r in new_recs], [r["d"] for r in new_recs],
-        c="#D55E00", s=114, marker="*", edgecolors="#6E2C00", linewidths=0.6, zorder=7,
+        [r["k"] for r in frontier_recs], [r["d"] for r in frontier_recs],
+        c="#D55E00", s=116, marker="*", edgecolors="#6E2C00", linewidths=0.6, zorder=7,
     )
 
     callouts_b = [
@@ -197,16 +236,15 @@ def make_fig1_pareto(recs):
         (26, 9,  "k=22,24,26 (d=9)", (31, 9.6), "left", "#B84700", True),
         (37, 8,  "[[216,37,8]]", (40, 8.2), "left", "#B84700", True),
         (16, 8,  "[[112,16,8]]", (18.5, 7.1), "left", "#B84700", True),
-        (40, 4,  "[[150,40,4]]", (42, 4.9), "left", "#B84700", True),
         (10, 16, "[[210,10,16]]", (15.5, 16.5), "left", "#007A59", False),
-        (12, 14, "[[192,12,14]]", (17.5, 14.4), "left", "#007A59", False),
+        (12, 14, "[[192,12,14]] (g=8)", (17.5, 14.4), "left", "#007A59", True),
         (16, 12, "[[192,16,12]]", (21.5, 12.7), "left", "#007A59", False),
         (12, 12, "IBM Gross", (2.0, 11.5), "left", "#003E74", False),
     ]
     for x, y, txt, (tx, ty), ha, col, bold in callouts_b:
         ax2.annotate(
             txt, xy=(x, y), xytext=(tx, ty), ha=ha, va="center",
-            fontsize=7.5, fontweight="bold" if bold else "normal", color=col,
+            fontsize=7.4, fontweight="bold" if bold else "normal", color=col,
             arrowprops=dict(arrowstyle="-", color=col, lw=0.65, alpha=0.75, shrinkA=1, shrinkB=3),
             zorder=8,
         )
@@ -244,13 +282,13 @@ def make_fig2_scaling(recs):
         [jitter_d(r) for r in lean_recs],
         [BENCHMARK_TIMINGS[r["id"]]["nodes_orb"] for r in lean_recs],
         c="#D55E00", s=86, marker="*", edgecolors="#6E2C00", linewidths=0.55,
-        label="Exact-proved in pure-kernel Lean 4 + C99 + Julia (13)", zorder=5,
+        label="Exact-proved in Lean 4 kernel + C99 + Julia (13: 11 conn.+2 bench.)", zorder=5,
     )
     ax1.scatter(
         [jitter_d(r) for r in ext_recs],
         [BENCHMARK_TIMINGS[r["id"]]["nodes_orb"] for r in ext_recs],
         c="#0072B2", s=56, marker="o", edgecolors="#003E63", linewidths=0.65,
-        label="Exact-proved in C99 + Julia (Lean struct/dim/wit, 12)", zorder=5,
+        label="Exact-proved in C99 + Julia (Lean struct/dim/girth/wit, 12)", zorder=5,
     )
 
     ds = np.array([r["d"] for r in recs], dtype=float)
@@ -262,7 +300,7 @@ def make_fig2_scaling(recs):
 
     rec_by_id = {r["id"]: r for r in recs}
     ann_a = [
-        ("16_bga_90_24_4",       "[[90,24,4]] / [[150,40,4]]\n(18 nodes)", (5.0, 24), "left"),
+        ("16_bga_90_24_4",       "[[90,24,4]] / [[150,40,4]]\n(bench., 18 nodes)", (5.0, 24), "left"),
         ("08_pp_112_16_8",       "[[112,16,8]]\n(18.8k)", (6.2, 7.5e4), "center"),
         ("01_pp_210_30_10",      "[[210,30,10]]\n(224k)", (10.1, 1.4e6), "center"),
         ("25_bb_gross_144_12_12","IBM Gross [[144,12,12]]\n(413k)", (12.4, 1.3e5), "left"),
@@ -285,7 +323,7 @@ def make_fig2_scaling(recs):
     ax1.set_xlabel("Certified minimum distance $d$")
     ax1.set_ylabel("Total Connected-DFS proof nodes ($X + Z$)")
     ax1.set_title("(a) Connected-Codeword Proof-Tree Size vs. Distance $d$", pad=8, fontweight="bold")
-    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD2D9")
+    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD2D9", fontsize=7.2)
 
     ordered = sorted(recs, key=lambda r: (r["d"], r["n"], r["k"]))
     xs = np.arange(len(ordered))
@@ -340,7 +378,7 @@ def make_fig2_scaling(recs):
 
 
 def make_fig3_structure(recs):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.95), gridspec_kw={"width_ratios": [1.1, 1.05]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.05), gridspec_kw={"width_ratios": [1.1, 1.05]})
 
     fam_styles = {
         "PairPart": ("#D55E00", "Pair-Partition lifts ($\\mathbb{Z}_P$)"),
@@ -358,17 +396,22 @@ def make_fig3_structure(recs):
     for r in recs:
         fam_key = "IBM_BB" if r["id"] == "25_bb_gross_144_12_12" else r["family"]
         col, _ = fam_styles[fam_key]
-        is_g6 = (r["c4_X"] == 0 and r["c4_Z"] == 0)
-        mk = "o" if is_g6 else "X"
-        sz = 72 if is_g6 else 84
-        if fam_key == "IBM_BB":
+        g_min = min(r["girth_X"], r["girth_Z"])
+        if g_min >= 8:
+            mk = "*"; sz = 165; col = "#6A1B9A"
+        elif fam_key == "IBM_BB":
             mk = "D"; sz = 78
+        elif g_min >= 6:
+            mk = "o"; sz = 72
+        else:
+            mk = "X"; sz = 84
         ax1.scatter(
             r["d"] / r["n"], r["k"] / r["n"],
-            c=col, s=sz, marker=mk, edgecolors="#1A1A1A", linewidths=0.6, alpha=0.92, zorder=5,
+            c=col, s=sz, marker=mk, edgecolors="#1A1A1A", linewidths=0.65, alpha=0.94, zorder=6 if g_min >= 8 else 5,
         )
 
     handles = [
+        plt.Line2D([0], [0], marker="*", color="w", markerfacecolor="#6A1B9A", markeredgecolor="#1A1A1A", markersize=10.5, label="$\\mathrm{LP}_{2\\times 2}$ exact girth 8 ([[192,12,14]], Lean)"),
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#D55E00", markeredgecolor="#1A1A1A", markersize=7, label="Pair-Partition $\\mathbb{Z}_P$ (girth 6)"),
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#0072B2", markeredgecolor="#1A1A1A", markersize=7, label="2BGA (girth 6)"),
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#009E73", markeredgecolor="#1A1A1A", markersize=7, label="$\\mathrm{LP}_{2\\times 2}$ (girth 6)"),
@@ -378,24 +421,25 @@ def make_fig3_structure(recs):
 
     rec_by_id = {r["id"]: r for r in recs}
     ann_s = [
-        ("16_bga_90_24_4",        "[[90,24,4]] (R=0.267)", (0.056, 0.275), "left"),
-        ("17_bga_150_40_4",       "[[150,40,4]]", (0.036, 0.252), "left"),
-        ("12_pp_80_16_6",         "[[80,16,6]]", (0.081, 0.214), "left"),
-        ("09_pp_130_26_6",        "R=1/5 girth-6\n[[110..140]]", (0.045, 0.218), "center"),
-        ("05_pp_180_31_8",        "[[180..216, d=8]]", (0.042, 0.157), "center"),
-        ("01_pp_210_30_10",       "[[210,30,10]]", (0.053, 0.125), "left"),
-        ("08_pp_112_16_8",        "[[112,16,8]]", (0.077, 0.158), "left"),
-        ("13_pp_84_12_7",         "[[84,12,7]]", (0.088, 0.136), "left"),
-        ("25_bb_gross_144_12_12", "IBM Gross", (0.085, 0.098), "left"),
-        ("23_lp22_124_10_12",     "[[124,10,12]]", (0.097, 0.068), "right"),
-        ("24_bga_180_8_16",       "[[180,8,16]]", (0.086, 0.036), "center"),
+        ("16_bga_90_24_4",        "[[90,24,4]] (3x bench.)", (0.049, 0.282), "left", "#444444", False),
+        ("17_bga_150_40_4",       "[[150,40,4]] (5x)", (0.036, 0.252), "left", "#444444", False),
+        ("12_pp_80_16_6",         "[[80,16,6]]", (0.081, 0.214), "left", "#222222", False),
+        ("09_pp_130_26_6",        "R=1/5 girth-6\n[[110..140]]", (0.045, 0.218), "center", "#222222", False),
+        ("05_pp_180_31_8",        "[[180..216, d=8]]", (0.042, 0.157), "center", "#222222", False),
+        ("01_pp_210_30_10",       "[[210,30,10]]", (0.053, 0.125), "left", "#B84700", True),
+        ("08_pp_112_16_8",        "[[112,16,8]]", (0.077, 0.158), "left", "#222222", False),
+        ("13_pp_84_12_7",         "[[84,12,7]]", (0.088, 0.136), "left", "#222222", False),
+        ("25_bb_gross_144_12_12", "IBM Gross", (0.085, 0.098), "left", "#003E74", False),
+        ("19_lp22_192_12_14",     "[[192,12,14]]\n(girth 8!)", (0.060, 0.082), "right", "#6A1B9A", True),
+        ("23_lp22_124_10_12",     "[[124,10,12]]", (0.097, 0.068), "right", "#222222", False),
+        ("24_bga_180_8_16",       "[[180,8,16]]", (0.086, 0.036), "center", "#222222", False),
     ]
-    for rid, txt, (tx, ty), ha in ann_s:
+    for rid, txt, (tx, ty), ha, col, bold in ann_s:
         r = rec_by_id[rid]
         ax1.annotate(
             txt, xy=(r["d"] / r["n"], r["k"] / r["n"]), xytext=(tx, ty),
-            ha=ha, va="center", fontsize=7.3, color="#222222",
-            arrowprops=dict(arrowstyle="-", color="#666666", lw=0.55, shrinkA=1, shrinkB=3),
+            ha=ha, va="center", fontsize=7.2, color=col, fontweight="bold" if bold else "normal",
+            arrowprops=dict(arrowstyle="-", color=col, lw=0.6, shrinkA=1, shrinkB=3),
             zorder=7,
         )
 
@@ -403,11 +447,11 @@ def make_fig3_structure(recs):
     ax1.set_ylim(0.025, 0.295)
     ax1.set_xlabel("Relative distance $\\delta = d / n$")
     ax1.set_ylabel("Encoding rate $R = k / n$")
-    ax1.set_title("(a) Rate $R$ vs. Relative Distance $\\delta$ & Girth Structure", pad=8, fontweight="bold")
-    ax1.legend(handles=handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD2D9", fontsize=7.3)
+    ax1.set_title("(a) Rate $R$ vs. Relative Distance $\\delta$ & Exact BFS Girth", pad=8, fontweight="bold")
+    ax1.legend(handles=handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD2D9", fontsize=6.9)
 
     ordered = sorted(recs, key=lambda r: (r["family"], r["n"]))
-    ratios, colors, labels, g4_flags = [], [], [], []
+    ratios, colors, labels, g_tags, g_cols, g_bolds = [], [], [], [], [], []
     for r in ordered:
         n = r["n"]
         m_tot = len(r["H_X"]) + len(r["H_Z"])
@@ -416,31 +460,44 @@ def make_fig3_structure(recs):
         E_bip = 2 * (2 * V - 4)
         ratios.append(E / E_bip)
         fam_key = "IBM_BB" if r["id"] == "25_bb_gross_144_12_12" else r["family"]
-        colors.append(fam_styles[fam_key][0])
+        g_min = min(r["girth_X"], r["girth_Z"])
+        if g_min >= 8:
+            colors.append("#6A1B9A")
+            g_tags.append("g=8 (Lean)")
+            g_cols.append("#6A1B9A")
+            g_bolds.append(True)
+        elif r["c4_X"] + r["c4_Z"] == 0:
+            colors.append(fam_styles[fam_key][0])
+            tag = "g=6" if r["num_components"] == 1 else f"g=6 ({r['num_components']}x)"
+            g_tags.append(tag)
+            g_cols.append("#1B5E20" if r["num_components"] == 1 else "#555E68")
+            g_bolds.append(False)
+        else:
+            colors.append(fam_styles[fam_key][0])
+            g_tags.append(f"c4={r['c4_X'] + r['c4_Z']}")
+            g_cols.append("#B84700")
+            g_bolds.append(True)
         labels.append(f"[[{n},{r['k']},{r['d']}]]")
-        g4_flags.append(r["c4_X"] + r["c4_Z"])
 
     y_pos = np.arange(len(ordered))
-    ax2.barh(y_pos, ratios, color=colors, alpha=0.85, edgecolor="#222222", linewidth=0.45, height=0.74, zorder=4)
+    ax2.barh(y_pos, ratios, color=colors, alpha=0.86, edgecolor="#222222", linewidth=0.45, height=0.74, zorder=4)
     ax2.axvline(1.0, color="#B00020", ls="--", lw=1.4, zorder=5)
     ax2.text(0.985, 24.1, "Euler biplanarity\nthreshold ($=1.0$)", color="#B00020",
              ha="right", va="top", fontsize=7.4, fontweight="bold")
-    ax2.axvspan(1.0, 1.09, color="#FFEBEE", alpha=0.65, zorder=1)
-    ax2.text(1.045, 12.0, "$w=8$ codes\n($>1.0$, non-biplanar)", color="#8B0000",
+    ax2.axvspan(1.0, 1.11, color="#FFEBEE", alpha=0.65, zorder=1)
+    ax2.text(1.055, 12.0, "$w=8$ codes\n($>1.0$, non-biplanar)", color="#8B0000",
              ha="center", va="center", rotation=90, fontsize=7.4)
 
-    for i, (rat, c4) in enumerate(zip(ratios, g4_flags)):
-        tag = "g=6" if c4 == 0 else f"c4={c4}"
-        ax2.text(rat + 0.012, i, tag, va="center", ha="left", fontsize=6.5,
-                 color="#1B5E20" if c4 == 0 else "#B84700",
-                 fontweight="bold" if c4 > 0 else "normal")
+    for i, (rat, tag, col, bld) in enumerate(zip(ratios, g_tags, g_cols, g_bolds)):
+        ax2.text(rat + 0.012, i, tag, va="center", ha="left", fontsize=6.4,
+                 color=col, fontweight="bold" if bld else "normal")
 
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(labels, fontsize=7.0)
-    ax2.set_xlim(0.0, 1.09)
+    ax2.set_xlim(0.0, 1.11)
     ax2.set_ylim(-0.7, len(ordered) - 0.1)
     ax2.set_xlabel("Euler biplanarity edge ratio $|E| / [2(2|V| - 4)]$")
-    ax2.set_title("(b) Tanner Graph Biplanarity Slack & 4-Cycle Freedom", pad=8, fontweight="bold")
+    ax2.set_title("(b) Tanner Biplanarity Slack ([0.672, 0.75843]) & Exact Girth", pad=8, fontweight="bold")
 
     fig.tight_layout(w_pad=2.2)
     out_path = os.path.join(OUT_DIR, "fig_tanner_girth_efficiency.pdf")

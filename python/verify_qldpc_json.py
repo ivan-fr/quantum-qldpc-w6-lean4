@@ -1,26 +1,34 @@
 #!/usr/bin/env python3
 """
-Independent Zero-Float Pure-Stdlib Python 3 CSS qLDPC Verifier & 3-Way Sync Auditor.
+Independent Zero-Float Pure-Stdlib Python 3 CSS qLDPC Verifier & 3-Way Sync Auditor (v1.1.0).
 
 Zero external packages (Python 3 standard library only). Verifies:
   1. Cryptographic SHA-256 manifests (`data/SHA256SUMS.txt` and `alist/SHA256SUMS.txt`).
   2. Exact 3-way synchronization across ALL 25 strict weight-6 CSS qLDPC codes:
        data/*.json  ===  alist/*_h{x,z}.alist  ===  QLDPC/Records/Code_*.lean
-  3. Exact F_2 linear-algebraic invariants for all 25 codes:
+  3. Exact F_2 linear-algebraic & graph-theoretic invariants for all 25 codes:
        - Strict uniform check weight w = 6 on every X-check and Z-check
        - Exact CSS orthogonality H_X * H_Z^T = 0 (mod 2)
        - Exact F_2 ranks and logical dimension k = n - rank(H_X) - rank(H_Z)
-       - Exact Tanner 4-cycle counts (c4_X, c4_Z) and girths (girth_X, girth_Z)
+       - Exact Tanner 4-cycle counts (c4_X, c4_Z)
+       - Exact bipartite shortest-cycle BFS girths (girth_X, girth_Z) asserted
+         against JSON and manifest metadata (e.g., exact girth (8, 8) on [[192,12,14]])
+       - Exact CSS Tanner connected components (num_components) asserted against
+         category (1 for all 15 connected frontier codes, 7 landmarks & IBM Gross;
+         3 and 5 for decomposable 2BGA benchmarks [[90,24,4]] and [[150,40,4]])
+       - Exact Euler bipartite density ratio |E| / [2(2|V| - 4)] (range 0.67200..0.75843)
        - Exact symplectic logical basis (L_X ⊥ H_Z, L_Z ⊥ H_X, L_X[i] . L_Z[j] = delta_{ij})
        - Explicit minimum-weight logical witnesses (w_X, w_Z)
-       - Raw-matrix verification of every qubit permutation automorphism and orbit
+       - Raw-matrix verification of every qubit permutation automorphism AND full
+         group-closure orbit transitivity (<aut_generators> orbits === orbits === orbit_reps)
   4. Independent Connected-Codeword Exact Distance Prover on all 18 fast/medium
-     codes (including all 17 strictly new w=6 world records + [[196,28,10]]).
-  5. Optional `--check-paper <paper.tex>` mode verifying every code parameter row
-     in the LaTeX manuscript against `data/*.json`.
+     codes (all 15 connected frontier codes + 2 decomposable benchmarks + [[196,28,10]]).
+  5. Optional `--check-paper <paper.tex>` mode verifying every code parameter row,
+     exact girth, and exact Euler density range in the LaTeX manuscript against `data/*.json`.
 """
 
 import ast
+from collections import deque
 import hashlib
 import json
 import os
@@ -79,6 +87,69 @@ def count_c4(masks):
     return c4
 
 
+def bipartite_bfs_girth(rows, n):
+    """Exact shortest-cycle length in the bipartite Tanner graph (checks 0..m-1, qubits m..m+n-1)."""
+    m = len(rows)
+    V = m + n
+    adj = [[] for _ in range(V)]
+    for r, supp in enumerate(rows):
+        for q in supp:
+            adj[r].append(m + q)
+            adj[m + q].append(r)
+    best = 10**9
+    for s in range(m):
+        dist = [-1] * V
+        parent = [-1] * V
+        dist[s] = 0
+        q = deque([s])
+        while q:
+            u = q.popleft()
+            du = dist[u]
+            if 2 * du >= best:
+                continue
+            for v in adj[u]:
+                if dist[v] == -1:
+                    dist[v] = du + 1
+                    parent[v] = u
+                    q.append(v)
+                elif parent[u] != v:
+                    cyc = du + dist[v] + 1
+                    if cyc < best:
+                        best = cyc
+    return best if best < 10**9 else 0
+
+
+def css_connected_components(hx, hz, n):
+    """Exact number of connected components of the combined CSS Tanner graph (H_X union H_Z)."""
+    mx, mz = len(hx), len(hz)
+    V = n + mx + mz
+    adj = [[] for _ in range(V)]
+    for i, supp in enumerate(hx):
+        u = n + i
+        for q in supp:
+            adj[u].append(q)
+            adj[q].append(u)
+    for i, supp in enumerate(hz):
+        u = n + mx + i
+        for q in supp:
+            adj[u].append(q)
+            adj[q].append(u)
+    vis = [False] * V
+    comps = 0
+    for s in range(n):
+        if not vis[s]:
+            comps += 1
+            vis[s] = True
+            q = deque([s])
+            while q:
+                u = q.popleft()
+                for v in adj[u]:
+                    if not vis[v]:
+                        vis[v] = True
+                        q.append(v)
+    return comps
+
+
 def parse_alist(path):
     tokens = [int(t) for t in open(path).read().split()]
     it = iter(tokens)
@@ -101,11 +172,13 @@ def parse_lean_rows(path):
     text = open(path).read()
     m_hx = re.search(r"def hxSupps\s*:\s*List \(List Nat\)\s*:=\s*(\[[\s\S]*?\])\n\n", text)
     m_hz = re.search(r"def hzSupps\s*:\s*List \(List Nat\)\s*:=\s*(\[[\s\S]*?\])\n\n", text)
-    if not m_hx or not m_hz:
-        raise ValueError(f"Could not parse hxSupps/hzSupps in {path}")
+    m_orbs = re.search(r"def orbits\s*:\s*List \(List Nat\)\s*:=\s*(\[[\s\S]*?\])\n\n", text)
+    if not m_hx or not m_hz or not m_orbs:
+        raise ValueError(f"Could not parse hxSupps/hzSupps/orbits in {path}")
     hx = [sorted(r) for r in ast.literal_eval(m_hx.group(1))]
     hz = [sorted(r) for r in ast.literal_eval(m_hz.group(1))]
-    return hx, hz
+    orbs = [sorted(o) for o in ast.literal_eval(m_orbs.group(1))]
+    return hx, hz, orbs
 
 
 def verify_sha256_manifest(folder):
@@ -126,7 +199,7 @@ def verify_sha256_manifest(folder):
 
 
 def verify_automorphism(hx, hz, perm, n):
-    if sorted(perm) != list(range(n)):
+    if len(perm) != n or sorted(perm) != list(range(n)):
         return False
     hxs = {frozenset(r) for r in hx}
     if any(frozenset(perm[c] for c in r) not in hxs for r in hx):
@@ -137,9 +210,76 @@ def verify_automorphism(hx, hz, perm, n):
     return True
 
 
+def verify_orbit_transitivity(hx, hz, gens, orbits, orbit_reps, verified_orbits, n, cid):
+    """Verify every generator is a genuine CSS automorphism AND that <gens> acts
+    transitively on every claimed orbit, partitioning {0..n-1} disjointly and matching orbit_reps."""
+    for g in gens:
+        assert verify_automorphism(hx, hz, g, n), f"Invalid automorphism generator on {cid}"
+
+    # Build inverses so group closure is undirected (safe even for finite permutations)
+    all_maps = []
+    for g in gens:
+        all_maps.append(g)
+        inv = [0] * n
+        for i, v in enumerate(g):
+            inv[v] = i
+        all_maps.append(inv)
+
+    # Compute exact orbits of <gens> on {0..n-1}
+    vis = [False] * n
+    actual_orbs = []
+    for s in range(n):
+        if not vis[s]:
+            vis[s] = True
+            q = deque([s])
+            orb = [s]
+            while q:
+                u = q.popleft()
+                for mp in all_maps:
+                    v = mp[u]
+                    if not vis[v]:
+                        vis[v] = True
+                        q.append(v)
+                        orb.append(v)
+            actual_orbs.append(sorted(orb))
+    actual_orbs.sort(key=lambda o: o[0])
+
+    # Check claimed orbits partition {0..n-1} disjointly
+    flat = [q for o in orbits for q in o]
+    assert len(flat) == n and sorted(flat) == list(range(n)), f"Orbits do not partition 0..n-1 on {cid}"
+    norm_claimed = sorted([sorted(o) for o in orbits], key=lambda o: o[0])
+    assert norm_claimed == actual_orbs, (
+        f"Orbit transitivity mismatch on {cid}: claimed {len(norm_claimed)} orbits != "
+        f"<aut_generators> closure {len(actual_orbs)} orbits"
+    )
+
+    # Verify orbit_reps matches claimed orbits 1-to-1 (each rep in its own orbit, covering all orbits)
+    assert len(orbit_reps) == len(orbits) == verified_orbits, (
+        f"orbit_reps count mismatch on {cid}: len(orbit_reps)={len(orbit_reps)}, "
+        f"len(orbits)={len(orbits)}, verified_orbits={verified_orbits}"
+    )
+    # Closure of orbit_reps under <gens> must cover {0..n-1} disjointly
+    covered = set()
+    for rep, o in zip(orbit_reps, orbits):
+        assert rep in o, f"orbit_rep {rep} not in its orbit on {cid}"
+        # Generate orbit of rep under <gens>
+        seen = {rep}
+        dq = deque([rep])
+        while dq:
+            u = dq.popleft()
+            for mp in all_maps:
+                v = mp[u]
+                if v not in seen:
+                    seen.add(v)
+                    dq.append(v)
+        assert seen == set(o), f"orbit_rep {rep} closure != claimed orbit on {cid}"
+        assert covered.isdisjoint(seen), f"Overlapping orbit_reps on {cid}"
+        covered |= seen
+    assert len(covered) == n, f"orbit_reps closure does not cover 0..n-1 on {cid}"
+
+
 def prove_connected_lower_bound_py(check_rows, dual_log_masks, orbits, n, target_d):
     """Exact Connected-Codeword DFS lower bound (zero floats, pure Python stdlib)."""
-    m = len(check_rows)
     col_masks = [0] * n
     col_degs = [0] * n
     for c, r in enumerate(check_rows):
@@ -199,48 +339,76 @@ def prove_connected_lower_bound_py(check_rows, dual_log_masks, orbits, n, target
     return True, nodes[0]
 
 
-def check_paper_sync(tex_path, records):
+def check_paper_sync(tex_path, records, min_er, max_er):
     text = open(tex_path).read()
     print(f"=== Checking LaTeX Paper Synchronization: {tex_path} ===")
     missing = []
     for rec in records:
         n, k, d = rec["n"], rec["k"], rec["d"]
         kd2 = f"{rec['kd2_over_n']:.2f}"
-        # Match `[[n, k, d]]` or `[[n,k,d]]` in LaTeX
+        gx, gz = rec["girth_X"], rec["girth_Z"]
         pat = rf"\[\[\s*{n}\s*,\s*{k}\s*,\s*{d}\s*\]\]"
         if not re.search(pat, text):
             missing.append(f"[[{n},{k},{d}]]")
         if kd2 not in text:
             missing.append(f"kd2/n={kd2} for [[{n},{k},{d}]]")
+        # Verify the table row for [[n,k,d]] also carries exact girth (gx,gz)
+        row_pat = rf"\[\[\s*{n}\s*,\s*{k}\s*,\s*{d}\s*\]\][^\n]*\(\s*{gx}\s*,\s*{gz}\s*\)"
+        if not re.search(row_pat, text):
+            missing.append(f"girth ({gx},{gz}) on row for [[{n},{k},{d}]]")
+    # Verify exact Euler ratio range endpoints in paper
+    min_str = f"{min_er:.3f}"
+    max_str = f"{max_er:.5f}"
+    if min_str not in text:
+        missing.append(f"Euler min ratio {min_str}")
+    if max_str not in text:
+        missing.append(f"Euler max ratio {max_str}")
     if missing:
-        raise AssertionError(f"Paper sync missing entries: {missing}")
-    print(f"[PASS] All {len(records)}/25 code parameters [[n,k,d]] and kd^2/n values synchronized with {tex_path}!")
+        raise AssertionError(f"Paper sync missing/mismatched entries: {missing}")
+    print(f"[PASS] All {len(records)}/25 code parameters [[n,k,d]], kd^2/n, exact girths, and Euler range [{min_str}, {max_str}] synchronized with {tex_path}!")
 
 
 def main():
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     check_paper = None
     args = sys.argv[1:]
-    if "--check-paper" in args:
-        idx = args.index("--check-paper")
-        check_paper = args[idx + 1] if idx + 1 < len(args) else os.path.join(repo, "paper", "Hardware_QLDPC_W6_Lean4.tex")
+    i = 0
+    while i < len(args):
+        if args[i] == "--repo" and i + 1 < len(args):
+            repo = os.path.abspath(args[i + 1])
+            i += 2
+        elif args[i] == "--check-paper":
+            if i + 1 < len(args) and not args[i + 1].startswith("--"):
+                check_paper = args[i + 1]
+                i += 2
+            else:
+                check_paper = os.path.join(repo, "paper", "Hardware_QLDPC_W6_Lean4.tex")
+                i += 1
+        else:
+            i += 1
 
     t_start = time.time()
-    print("=== Pure-Stdlib Python 3 Exact CSS qLDPC Verifier & 3-Way Sync Auditor ===")
+    print("=== Pure-Stdlib Python 3 Exact CSS qLDPC Verifier & 3-Way Sync Auditor (v1.1.0) ===")
 
     n_data = verify_sha256_manifest(os.path.join(repo, "data"))
     n_alist = verify_sha256_manifest(os.path.join(repo, "alist"))
     print(f"[PASS] SHA-256 manifests verified: data/ ({n_data} files), alist/ ({n_alist} files)")
 
-    manifest = json.load(open(os.path.join(repo, "data", "manifest.json")))["codes"]
+    manifest_doc = json.load(open(os.path.join(repo, "data", "manifest.json")))
+    manifest = manifest_doc["codes"]
     assert len(manifest) == 25, f"Expected 25 strict w=6 codes, got {len(manifest)}"
 
-    # Codes verified by Python exact DFS (all 17 strictly new records + [[196,28,10]] = 18 codes)
-    py_dfs_ids = {m["id"] for m in manifest if m["category"] == "new_w6_record" or m["id"] == "18_pp_196_28_10"}
+    # Codes verified by Python exact DFS (15 connected frontier + 2 decomposable benchmarks + [[196,28,10]] = 18 codes)
+    py_dfs_ids = {
+        m["id"] for m in manifest
+        if m["category"] in ("connected_frontier_code", "decomposable_benchmark")
+        or m["id"] == "18_pp_196_28_10"
+    }
 
     records = []
     py_proved_count = 0
     lean_checked_count = 0
+    min_er, max_er = 1e9, -1e9
 
     for entry in manifest:
         rec = json.load(open(os.path.join(repo, "data", entry["json_file"])))
@@ -256,11 +424,14 @@ def main():
         na_z, ma_z, ahz = parse_alist(os.path.join(repo, "alist", entry["alist_hz"]))
         assert na_x == n and na_z == n and ahx == hx and ahz == hz, f"Alist sync mismatch on {cid}"
 
-        # 2. Exact Lean 3-way sync (if Records/ generated)
+        # 2. Exact Lean 3-way sync (including orbits!)
         lean_mod = os.path.join(repo, "QLDPC", "Records", f"Code_{rec['index']:02d}_{n}_{k}_{d}.lean")
         assert os.path.isfile(lean_mod), f"Missing Lean record file: {lean_mod}"
-        lhx, lhz = parse_lean_rows(lean_mod)
+        lhx, lhz, lorbs = parse_lean_rows(lean_mod)
         assert lhx == hx and lhz == hz, f"Lean sync mismatch on {cid}"
+        assert sorted(lorbs, key=lambda o: o[0]) == sorted([sorted(o) for o in rec["orbits"]], key=lambda o: o[0]), (
+            f"Lean orbits sync mismatch on {cid}"
+        )
         lean_checked_count += 1
 
         # 3. Structural CSS invariants
@@ -278,46 +449,70 @@ def main():
         assert n - rx_rank - rz_rank == k, f"Dimension k mismatch on {cid}"
         assert count_c4(hxm) == rec["c4_X"] and count_c4(hzm) == rec["c4_Z"], f"c4 mismatch on {cid}"
 
-        # 4. Symplectic logical basis & witnesses
+        # 4. Exact bipartite BFS girth & CSS Tanner connected components & Euler density ratio
+        gx = bipartite_bfs_girth(hx, n)
+        gz = bipartite_bfs_girth(hz, n)
+        assert gx == rec["girth_X"] and gz == rec["girth_Z"], (
+            f"Exact BFS girth mismatch on {cid}: computed ({gx},{gz}) != json ({rec['girth_X']},{rec['girth_Z']})"
+        )
+        assert gx == entry["girth_X"] and gz == entry["girth_Z"], (
+            f"Exact BFS girth mismatch vs manifest on {cid}: computed ({gx},{gz}) != manifest ({entry['girth_X']},{entry['girth_Z']})"
+        )
+
+        nc = css_connected_components(hx, hz, n)
+        assert nc == rec["num_components"] == entry["num_components"], (
+            f"Connected components mismatch on {cid}: computed {nc} != json {rec['num_components']} / manifest {entry['num_components']}"
+        )
+        if rec["category"] in ("connected_frontier_code", "landmark_recertified", "reference_benchmark"):
+            assert nc == 1, f"Non-decomposable code {cid} ({rec['category']}) must be connected (got {nc} components)"
+        elif rec["category"] == "decomposable_benchmark":
+            assert nc > 1, f"Decomposable benchmark {cid} expected > 1 component (got {nc})"
+
+        V = n + len(hx) + len(hz)
+        E = 6 * (len(hx) + len(hz))
+        er = E / (2 * (2 * V - 4))
+        assert abs(round(er, 5) - rec["euler_biplanar_ratio"]) < 1e-9, f"Euler ratio mismatch on {cid}"
+        min_er = min(min_er, er)
+        max_er = max(max_er, er)
+
+        # 5. Symplectic logical basis & witnesses
         assert len(lxm) == k and len(lzm) == k
-        for i in range(k):
-            assert all(dot_f2(lxm[i], rz) == 0 for rz in hzm)
-            assert all(dot_f2(lzm[i], rx) == 0 for rx in hxm)
-            for j in range(k):
-                assert dot_f2(lxm[i], lzm[j]) == (1 if i == j else 0)
+        for i_l in range(k):
+            assert all(dot_f2(lxm[i_l], rz) == 0 for rz in hzm)
+            assert all(dot_f2(lzm[i_l], rx) == 0 for rx in hxm)
+            for j_l in range(k):
+                assert dot_f2(lxm[i_l], lzm[j_l]) == (1 if i_l == j_l else 0)
         wxm = rows_to_masks([wx])[0]
         wzm = rows_to_masks([wz])[0]
         assert wxm.bit_count() == dx and all(dot_f2(wxm, rz) == 0 for rz in hzm) and any(dot_f2(wxm, l) == 1 for l in lzm)
         assert wzm.bit_count() == dz and all(dot_f2(wzm, rx) == 0 for rx in hxm) and any(dot_f2(wzm, l) == 1 for l in lxm)
 
-        # 5. Raw-matrix automorphism & orbit verification
-        for g in rec["aut_generators"]:
-            assert verify_automorphism(hx, hz, g, n), f"Invalid automorphism on {cid}"
-        flat_orbs = sorted(q for o in rec["orbits"] for q in o)
-        assert flat_orbs == list(range(n)), f"Orbits do not partition 0..n-1 on {cid}"
-        for g in rec["aut_generators"]:
-            for o in rec["orbits"]:
-                oset = set(o)
-                assert all(g[q] in oset for q in o), f"Generator breaks orbit invariance on {cid}"
+        # 6. Raw-matrix automorphism & exact group-closure orbit transitivity verification
+        verify_orbit_transitivity(
+            hx, hz, rec["aut_generators"], rec["orbits"], rec["orbit_reps"],
+            rec["verified_orbits"], n, cid,
+        )
 
-        # 6. Independent exact distance lower-bound check on the 18 fast/medium codes
+        # 7. Independent exact distance lower-bound check on the 18 fast/medium codes
         if cid in py_dfs_ids:
             t0 = time.time()
             ok_x, nx = prove_connected_lower_bound_py(hz, lzm, rec["orbits"], n, dx)
             ok_z, nz = prove_connected_lower_bound_py(hx, lxm, rec["orbits"], n, dz)
             assert ok_x and ok_z, f"Exact distance lower bound failed on {cid}"
             py_proved_count += 1
-            print(f"[PASS] {cid:22s} [[{n:3d},{k:2d},{d:2d}]] w=6 g=({rec['girth_X']},{rec['girth_Z']}) "
-                  f"3-way=OK exact-DFS=({nx:6d},{nz:6d}) ({time.time()-t0:.3f}s)")
+            print(f"[PASS] {cid:22s} [[{n:3d},{k:2d},{d:2d}]] w=6 g=({gx},{gz}) comps={nc} "
+                  f"3-way=OK aut-trans=OK exact-DFS=({nx:6d},{nz:6d}) ({time.time()-t0:.3f}s)")
         else:
-            print(f"[PASS] {cid:22s} [[{n:3d},{k:2d},{d:2d}]] w=6 g=({rec['girth_X']},{rec['girth_Z']}) "
-                  f"3-way=OK struct+symp+wit+aut=OK")
+            print(f"[PASS] {cid:22s} [[{n:3d},{k:2d},{d:2d}]] w=6 g=({gx},{gz}) comps={nc} "
+                  f"3-way=OK struct+symp+wit+aut-trans=OK")
 
     print(f"[PASS] 3-way bit-for-bit sync (JSON === Alist === Lean) verified on {lean_checked_count}/25 codes!")
+    print(f"[PASS] Exact bipartite BFS girths (incl. [[192,12,14]] g=(8,8)), connectedness, & orbit transitivity verified on 25/25 codes!")
+    print(f"[PASS] Exact Euler bipartite density ratio range: [{min_er:.5f}, {max_er:.5f}] (< 1.0)")
     print(f"[PASS] Independent Python exact Connected-DFS proved on {py_proved_count}/18 fast/medium codes!")
 
     if check_paper:
-        check_paper_sync(check_paper, records)
+        check_paper_sync(check_paper, records, min_er, max_er)
 
     print(f"=== PYTHON VERIFIER COMPLETE ({time.time() - t_start:.2f}s total) ===")
 

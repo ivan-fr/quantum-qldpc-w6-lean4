@@ -1,7 +1,7 @@
 {
   "id": "24_bga_180_8_16",
   "index": 24,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "2BGA",
   "group_name": "C3xC30",
   "split": "3+3",
@@ -2712,5 +2712,8 @@
     170,
     171,
     174
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.75419,
+  "provenance_note": "Prior d_exact=true in unitaryfoundation/qldpc-challenge/certs/180-8-16.json (solver: tropidist b03ec2d4077f exhaustive search)."
 }

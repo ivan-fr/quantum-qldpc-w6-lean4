@@ -1,7 +1,7 @@
 {
   "id": "21_lp22_192_16_12",
   "index": 21,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "LP_2x2",
   "group_name": "C4xC12",
   "split": "3+3",
@@ -3810,5 +3810,8 @@
     164,
     170,
     187
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.75393,
+  "provenance_note": "Prior d_exact=true for [[192,16,12]] in unitaryfoundation/qldpc-challenge/certs/192-16-12.json (proof_log: CryptoMiniSat 5.14 / Kissat + drat-trim on 2BGA). Our matrix is an explicit (3,6)-regular LP_2x2 lift over C_4 x C_12."
 }

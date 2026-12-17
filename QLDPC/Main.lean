@@ -50,7 +50,7 @@ namespace QLDPC.Main
 /-- Total number of strict weight-6 CSS qLDPC codes certified in this library. -/
 def totalCertifiedCodes : Nat := 25
 
-/-- Total number of strictly new weight-6 records with pure-kernel exact distance proofs. -/
+/-- Total number of strict weight-6 codes with pure-kernel exact distance proofs (11 connected frontier codes + 2 decomposable benchmarks). -/
 def totalPureKernelExactDistanceProofs : Nat := 13
 
 /-- All 25 strict weight-6 CSS codes simultaneously satisfy `H_X * H_Z^T = 0` and uniform check weight `w = 6`. -/

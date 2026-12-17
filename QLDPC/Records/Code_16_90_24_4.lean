@@ -2,7 +2,7 @@
   QLDPC.Records.Code_16_90_24_4
   Code #16: [[90, 24, 4]] (d_X = 4, d_Z = 4, strict w = 6)
   Family: 2BGA over C45 ()
-  Category: new_w6_record | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: decomposable_benchmark | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

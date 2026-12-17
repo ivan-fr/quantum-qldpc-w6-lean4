@@ -126,6 +126,95 @@ function count_c4(rows::Vector{Bit256})::Int
     return c4
 end
 
+function bipartite_bfs_girth(rows::Vector{Vector{Int}}, n::Int)::Int
+    m = length(rows)
+    V = m + n
+    adj = [Int[] for _ in 1:V]
+    for (r, supp) in enumerate(rows)
+        for q in supp
+            v = m + q + 1
+            push!(adj[r], v)
+            push!(adj[v], r)
+        end
+    end
+    best = 10^9
+    dist = fill(-1, V)
+    parent = fill(0, V)
+    queue = Vector{Int}(undef, V)
+    for s in 1:m
+        fill!(dist, -1)
+        fill!(parent, 0)
+        head = 1
+        tail = 1
+        dist[s] = 0
+        queue[1] = s
+        while head <= tail
+            u = queue[head]
+            head += 1
+            du = dist[u]
+            2 * du >= best && continue
+            for v in adj[u]
+                if dist[v] == -1
+                    dist[v] = du + 1
+                    parent[v] = u
+                    tail += 1
+                    queue[tail] = v
+                elseif parent[u] != v
+                    cyc = du + dist[v] + 1
+                    if cyc < best
+                        best = cyc
+                    end
+                end
+            end
+        end
+    end
+    return best < 10^9 ? best : 0
+end
+
+function css_connected_components(hx::Vector{Vector{Int}}, hz::Vector{Vector{Int}}, n::Int)::Int
+    mx = length(hx)
+    mz = length(hz)
+    V = n + mx + mz
+    adj = [Int[] for _ in 1:V]
+    for (i, supp) in enumerate(hx)
+        u = n + i
+        for q in supp
+            push!(adj[u], q + 1)
+            push!(adj[q + 1], u)
+        end
+    end
+    for (i, supp) in enumerate(hz)
+        u = n + mx + i
+        for q in supp
+            push!(adj[u], q + 1)
+            push!(adj[q + 1], u)
+        end
+    end
+    vis = falses(V)
+    queue = Vector{Int}(undef, V)
+    comps = 0
+    for s in 1:n
+        vis[s] && continue
+        comps += 1
+        head = 1
+        tail = 1
+        vis[s] = true
+        queue[1] = s
+        while head <= tail
+            u = queue[head]
+            head += 1
+            for v in adj[u]
+                if !vis[v]
+                    vis[v] = true
+                    tail += 1
+                    queue[tail] = v
+                end
+            end
+        end
+    end
+    return comps
+end
+
 function parse_int_list(s::AbstractString)::Vector{Int}
     out = Int[]
     for m in eachmatch(r"\d+", s)
@@ -168,7 +257,13 @@ function parse_lean_code(path::String)
     wx = parse_int_list(extract_def(text, "wxSupp"))
     wz = parse_int_list(extract_def(text, "wzSupp"))
     orbits = parse_nested_int_list(extract_def(text, "orbits"))
-    return (n=n, k=k, dx=dx, dz=dz, hx=hx, hz=hz, lx=lx, lz=lz, wx=wx, wz=wz, orbits=orbits)
+    mg = match(r"Girth:\s*\((\d+),\s*(\d+)\)", text)
+    exp_gx = mg === nothing ? 0 : parse(Int, mg.captures[1])
+    exp_gz = mg === nothing ? 0 : parse(Int, mg.captures[2])
+    mc = match(r"Category:\s*([A-Za-z0-9_]+)", text)
+    category = mc === nothing ? "" : String(mc.captures[1])
+    return (n=n, k=k, dx=dx, dz=dz, hx=hx, hz=hz, lx=lx, lz=lz, wx=wx, wz=wz,
+            orbits=orbits, exp_gx=exp_gx, exp_gz=exp_gz, category=category)
 end
 
 function verify_aut_perm(hx_masks::Vector{Bit256}, hz_masks::Vector{Bit256},
@@ -398,21 +493,29 @@ function main()
         @assert b256_popcount(wxm) == dx && all(!b256_dot(wxm, rz) for rz in hzm) && any(b256_dot(wxm, l) for l in lzm)
         @assert b256_popcount(wzm) == dz && all(!b256_dot(wzm, rx) for rx in hxm) && any(b256_dot(wzm, l) for l in lxm)
 
-        # 6. Exact c4 / girth
+        # 6. Exact c4, true bipartite BFS girth, and CSS Tanner connected components
         c4x = count_c4(hxm)
         c4z = count_c4(hzm)
-        gx = c4x == 0 ? 6 : 4
-        gz = c4z == 0 ? 6 : 4
+        gx = bipartite_bfs_girth(c.hx, n)
+        gz = bipartite_bfs_girth(c.hz, n)
+        nc = css_connected_components(c.hx, c.hz, n)
+        @assert (c.exp_gx == 0 || gx == c.exp_gx) && (c.exp_gz == 0 || gz == c.exp_gz) "Exact BFS girth mismatch in $(fname): got ($(gx),$(gz)) expected ($(c.exp_gx),$(c.exp_gz))"
+        if c.category in ("connected_frontier_code", "landmark_recertified", "reference_benchmark")
+            @assert nc == 1 "Expected connected Tanner graph (comps=1) for $(fname), got $(nc)"
+        elseif c.category == "decomposable_benchmark"
+            @assert nc > 1 "Expected decomposable Tanner graph (comps>1) for $(fname), got $(nc)"
+        end
 
         # 7. Independent raw-matrix automorphism orbit discovery + exact Connected-DFS distance proof
         orbs = discover_verified_orbits(hxm, hzm, c.hx, c.hz, n)
+        @assert sort([sort(o) for o in c.orbits], by = first) == orbs "Lean orbits != self-verified raw-matrix automorphism orbits in $(fname)"
         t0 = time()
         ok_x, nx = prove_exact_lower_bound_jl(c.hz, lzm, orbs, n, dx)
         ok_z, nz = prove_exact_lower_bound_jl(c.hx, lxm, orbs, n, dz)
         @assert ok_x && ok_z "Exact distance lower bound failed in $(fname)"
         ms = round(Int, (time() - t0) * 1000)
 
-        println("[PASS] $(rpad(fname, 28)) [[$(lpad(n,3)),$(lpad(k,2)),$(lpad(min(dx,dz),2))]] w=6 g=($(gx),$(gz)) orbs=$(lpad(length(orbs),3)) nodes=($(lpad(nx,8)),$(lpad(nz,8))) $(ms) ms")
+        println("[PASS] $(rpad(fname, 28)) [[$(lpad(n,3)),$(lpad(k,2)),$(lpad(min(dx,dz),2))]] w=6 g=($(gx),$(gz)) comps=$(nc) orbs=$(lpad(length(orbs),3)) nodes=($(lpad(nx,8)),$(lpad(nz,8))) $(ms) ms")
         flush(stdout)
     end
 

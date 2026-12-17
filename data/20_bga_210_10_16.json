@@ -1,7 +1,7 @@
 {
   "id": "20_bga_210_10_16",
   "index": 20,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "2BGA",
   "group_name": "C105",
   "split": "3+3",
@@ -3246,5 +3246,8 @@
     162,
     186,
     193
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.75359,
+  "provenance_note": "Prior d_exact=true in unitaryfoundation/qldpc-challenge/certs/210-10-16.json (solver: tropidist b03ec2d4077f exhaustive search)."
 }

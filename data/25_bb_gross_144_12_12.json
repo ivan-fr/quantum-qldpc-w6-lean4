@@ -2390,5 +2390,8 @@
     42,
     48,
     54
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.75524,
+  "provenance_note": "Canonical IBM Nature 2024 Gross code; prior d_exact=true in unitaryfoundation/qldpc-challenge/certs/144-12-12.json (proof_log: CryptoMiniSat 5.14 / Kissat + drat-trim)."
 }

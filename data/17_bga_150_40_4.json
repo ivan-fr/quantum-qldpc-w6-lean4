@@ -1,7 +1,7 @@
 {
   "id": "17_bga_150_40_4",
   "index": 17,
-  "category": "new_w6_record",
+  "category": "decomposable_benchmark",
   "family": "2BGA",
   "group_name": "C75",
   "split": "3+3",
@@ -2234,5 +2234,8 @@
     10,
     40,
     75
-  ]
+  ],
+  "num_components": 5,
+  "euler_biplanar_ratio": 0.75503,
+  "provenance_note": "Decomposable 5 x [[30,8,4]] 2BGA Lean 4 benchmark; strictly dominated by direct sums of unitaryfoundation/qldpc-challenge [[36,14,4]] (2026-12-12, CryptoMiniSat+drat-trim proof_log), e.g., [[108,42,4]] and [[144,56,4]]."
 }

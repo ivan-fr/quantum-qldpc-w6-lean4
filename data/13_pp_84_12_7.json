@@ -1,7 +1,7 @@
 {
   "id": "13_pp_84_12_7",
   "index": 13,
-  "category": "new_w6_record",
+  "category": "connected_frontier_code",
   "family": "PairPart",
   "group_name": "Z_6",
   "split": "6x14",
@@ -1342,5 +1342,8 @@
     25,
     51,
     55
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.7013,
+  "provenance_note": "Connected CSS w=6 frontier code strictly non-dominated against live Dec 17, 2026 unitaryfoundation/qldpc-challenge (ddfbca85fb8b) and its full direct-sum closure."
 }

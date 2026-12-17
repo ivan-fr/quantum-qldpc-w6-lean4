@@ -2,7 +2,7 @@
   QLDPC.Records.Code_24_180_8_16
   Code #24: [[180, 8, 16]] (d_X = 16, d_Z = 16, strict w = 6)
   Family: 2BGA over C3xC30 ()
-  Category: first_exact_certified_landmark | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: landmark_recertified | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

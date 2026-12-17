@@ -2,7 +2,7 @@
   QLDPC.Records.Code_12_80_16_6
   Code #12: [[80, 16, 6]] (d_X = 6, d_Z = 6, strict w = 6)
   Family: PairPart over Z_8 ()
-  Category: new_w6_record | Girth: (4, 4) | 4-cycles: (8, 8)
+  Category: connected_frontier_code | Girth: (4, 4) | 4-cycles: (8, 8)
 -/
 
 import QLDPC.CSSCore

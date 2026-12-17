@@ -1,7 +1,7 @@
 {
   "id": "18_pp_196_28_10",
   "index": 18,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "PairPart",
   "group_name": "Z_14",
   "split": "6x14",
@@ -4198,5 +4198,8 @@
     160,
     162,
     174
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.69613,
+  "provenance_note": "Prior d_exact=true in unitaryfoundation/qldpc-challenge/certs/196-28-10.json (solver: tropidist b03ec2d4077f exhaustive search)."
 }

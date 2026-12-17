@@ -2,7 +2,7 @@
   QLDPC.Records.Code_05_180_31_8
   Code #05: [[180, 31, 8]] (d_X = 8, d_Z = 8, strict w = 6)
   Family: PairPart over Z_15 ()
-  Category: new_w6_record | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: connected_frontier_code | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

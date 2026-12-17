@@ -2,7 +2,7 @@
   QLDPC.Records.Code_21_192_16_12
   Code #21: [[192, 16, 12]] (d_X = 12, d_Z = 12, strict w = 6)
   Family: LP_2x2 over C4xC12 ()
-  Category: first_exact_certified_landmark | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: landmark_recertified | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

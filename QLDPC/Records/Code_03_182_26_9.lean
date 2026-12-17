@@ -2,7 +2,7 @@
   QLDPC.Records.Code_03_182_26_9
   Code #03: [[182, 26, 9]] (d_X = 9, d_Z = 9, strict w = 6)
   Family: PairPart over Z_13 ()
-  Category: new_w6_record | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: connected_frontier_code | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

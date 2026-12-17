@@ -1,7 +1,7 @@
 {
   "id": "19_lp22_192_12_14",
   "index": 19,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "LP_2x2",
   "group_name": "Z4x_a3_Z12",
   "split": "3+3",
@@ -34,8 +34,8 @@
   ],
   "c4_X": 0,
   "c4_Z": 0,
-  "girth_X": 6,
-  "girth_Z": 6,
+  "girth_X": 8,
+  "girth_Z": 8,
   "tanner_V": 384,
   "tanner_E": 1152,
   "euler_biplanar_slack": 376,
@@ -3198,5 +3198,8 @@
     141,
     171,
     188
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.75393,
+  "provenance_note": "Prior d_exact=true for [[192,12,14]] in unitaryfoundation/qldpc-challenge/certs/192-12-14.json (solver: exactA+exactB by TimoKellerMath on 2BGA SmallGroup(96,17), also girth (8,8)). Our matrix is a novel non-abelian LP_2x2 lift over Z_4 rtimes_3 Z_12 with Lean 4 pure-kernel proved girth >= 8."
 }

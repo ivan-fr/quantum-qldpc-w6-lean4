@@ -2,7 +2,7 @@
   QLDPC.Records.Code_14_98_14_7
   Code #14: [[98, 14, 7]] (d_X = 7, d_Z = 7, strict w = 6)
   Family: PairPart over Z_7 ()
-  Category: new_w6_record | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: connected_frontier_code | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

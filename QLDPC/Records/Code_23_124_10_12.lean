@@ -2,7 +2,7 @@
   QLDPC.Records.Code_23_124_10_12
   Code #23: [[124, 10, 12]] (d_X = 12, d_Z = 12, strict w = 6)
   Family: LP_2x2 over C31 ()
-  Category: first_exact_certified_landmark | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: landmark_recertified | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

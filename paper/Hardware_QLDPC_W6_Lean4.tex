@@ -16,7 +16,7 @@
   linkcolor=blue!60!black,
   citecolor=teal!70!black,
   urlcolor=blue!65!black,
-  pdftitle={Pure-Kernel Lean 4 Certification and Exact Minimum-Distance World Records for Strict Weight-6 CSS Quantum LDPC Codes},
+  pdftitle={Pure-Kernel Lean 4 Certification and Exact-Distance Strict Weight-6 CSS Quantum LDPC Codes},
   pdfauthor={Ivan Besevic}
 }
 
@@ -35,19 +35,19 @@
 \newcommand{\row}{\operatorname{row}}
 
 \title[Pure-Kernel Lean 4 Certification of Strict Weight-6 CSS qLDPC Codes]{%
-  Pure-Kernel Lean~4 Certification and Exact Minimum-Distance World Records
-  for Strict Weight-6 CSS Quantum LDPC Codes}
+  Pure-Kernel Lean~4 Certification and Exact-Distance Strict Weight-6
+  CSS Quantum LDPC Codes}
 
 \author{Ivan Be\v{s}evi\'{c}}
 \address{Independent Researcher}
 \email{b.ivan.fr@gmail.com}
-\thanks{ORCID: \href{https://orcid.org/0009-0004-4124-1465}{0009-0004-4124-1465}.}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-4124-1465}{0009-0004-4124-1465}. Version 1.1.0.}
 \date{December 17, 2026}
 
 \begin{document}
 
 \begin{abstract}
-Low-weight Calderbank--Shor--Steane (CSS) quantum low-density parity-check (qLDPC) codes with strict stabilizer check weight $w=6$ are leading candidates for fault-tolerant quantum memory, yet a large fraction of the published $n \le 216$ Pareto frontier relies solely on heuristic upper bounds for the minimum distance $d$. We address both discovery and formal certification simultaneously. First, we construct and exactly certify \textbf{17 strictly new, mutually non-dominated world-record $w=6$ CSS qLDPC codes} across $n \in [70,216]$---including $[[210,30,10]]$ ($kd^2/n=14.29$, girth~$6$), the $d=9$ family $[[154,22,9]]$, $[[168,24,9]]$, $[[182,26,9]]$ ($kd^2/n=11.57$, girth~$6$), the high-capacity $d=8$ family $[[112,16,8]]$ ($+33\%$ logical qubits over prior $[[112,12,8]]$), $[[180,31,8]]$, $[[204,35,8]]$, $[[216,37,8]]$, and girth-6 rate-$1/5$ records $[[110,22,6]]$, $[[130,26,6]]$, $[[140,28,6]]$---together with the \textbf{first exact distance certifications of 7 landmark $w=6$ frontier codes} up to $d=16$ (including three new abelian and non-abelian $(3,6)$-regular $\mathrm{LP}_{2\times 2}$ lifts: $[[192,12,14]]$, $[[192,16,12]]$, and $[[168,10,14]]$) and IBM's canonical Gross code $[[144,12,12]]$. Second, we prove a \emph{Connected-Codeword Exact Distance Theorem}, an \emph{Automorphism Orbit-Reduction Theorem}, and a \emph{Dual-Complement Quotient Dimension Isomorphism} inside a self-contained, zero-Mathlib, \textbf{100\% pure-kernel Lean~4.37.0} library (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only). For all 25 codes, Lean~4 formally certifies CSS orthogonality, uniform check weight $w=6$, exact quotient dimension $\ker(H_Z)/\row(H_X) \cong \F_2^k$, girth $\ge 6$ whenever $c_4=0$ (22/25 codes), and explicit minimum-weight logical witnesses; for all 13 new records with $d \le 8$, Lean~4 additionally proves exact $d_X=d_Z=d$ directly inside the kernel under default resource limits. Three genuinely decoupled zero-float exact verifiers in strict C99 (parsing MacKay Alist files directly), pure-stdlib Julia (parsing Lean~4 source files directly), and Python~3 independently certify exact distances across all 25 codes in seconds (including 32\,ms for IBM's Gross code in C99).
+Low-weight Calderbank--Shor--Steane (CSS) quantum low-density parity-check (qLDPC) codes with strict stabilizer check weight $w=6$ are leading candidates for sparse fault-tolerant quantum memory, yet formal machine-checked proofs of their algebraic structure, quotient dimension, Tanner girth, and exact minimum distance $d$ remain rare. We present a self-contained, zero-Mathlib, \textbf{100\% pure-kernel Lean~4.37.0} formalization (zero \texttt{sorry}, zero \texttt{native\_decide}, strictly standard axioms) together with four genuinely decoupled zero-float exact verification chains certifying \textbf{25 strict $w=6$ CSS qLDPC codes} across $n \in [70,216]$ physical qubits. First, we construct and exactly certify \textbf{15 single-component connected CSS $w=6$ frontier codes} strictly non-dominated against all 1,675 CSS $w \le 6$ codes in the live December 17, 2026 \texttt{unitaryfoundation/qldpc-challenge} database \emph{and its full direct-sum closure}---including $[[210,30,10]]$ ($kd^2/n=14.29$, girth~$6$), the $d=9$ family $[[154,22,9]]$, $[[168,24,9]]$, $[[182,26,9]]$ ($kd^2/n=11.57$), the $d=8$ family $[[112,16,8]]$, $[[180,31,8]]$, $[[204,35,8]]$, $[[216,37,8]]$, and girth-6 rate-$1/5$ codes $[[110,22,6]]$, $[[130,26,6]]$, $[[140,28,6]]$. Second, we include \textbf{2 decomposable 2BGA exact-distance Lean~4 benchmarks} ($[[90,24,4]] = 3 \times [[30,8,4]]$ and $[[150,40,4]] = 5 \times [[30,8,4]]$, explicitly non-Pareto under direct sums of $[[36,14,4]]$), \textbf{7 independently re-certified landmark $w=6$ parameter triples} up to $d=16$ (all previously certified in \texttt{qldpc-challenge/certs/}), and IBM's canonical Gross code $[[144,12,12]]$. Among our novel $(3,6)$-regular $\mathrm{LP}_{2\times 2}$ lifts, our non-abelian $\Z_4 \rtimes_3 \Z_{12}$ construction of $[[192,12,14]]$ attains \textbf{exact Tanner girth $g_X = g_Z = 8$}, which we prove directly inside Lean~4.37.0's pure kernel (zero 4-cycles and zero 6-cycles). Across all 25 codes, Lean~4 formally certifies CSS orthogonality, uniform check weight $w=6$, exact quotient isomorphism $\ker(H_Z)/\row(H_X) \cong \F_2^k$, girth bounds, and logical witnesses (194 audited theorems); for 13 codes with $d \le 8$ (11 connected frontier codes plus the 2 decomposable benchmarks), Lean~4 proves exact $d_X = d_Z = d$ inside the kernel under default limits, while strict C99 (Alist), pure-stdlib Julia (direct-Lean), and Python~3 (with 14 automated adversarial tamper rejections) independently certify all 25 codes with exact bipartite BFS girth, connectedness, and automorphism orbit transitivity.
 \end{abstract}
 
 \maketitle
@@ -55,17 +55,17 @@ Low-weight Calderbank--Shor--Steane (CSS) quantum low-density parity-check (qLDP
 \section{Introduction}
 \label{sec:intro}
 
-Fault-tolerant quantum computation requires quantum error-correcting codes that combine high encoding rate $R=k/n$, large minimum distance $d$, and strictly bounded stabilizer check weight $w$ compatible with sparse physical connectivity. Following the demonstration of strict check weight $w=6$ bivariate bicycle (BB) codes---most notably the $[[144,12,12]]$ \emph{Gross} code with $kd^2/n = 12.00$~\cite{Bravyi2024Nature,Yoder2025TourDeGross}---an intensive 2024--2026 research effort across two-block group algebras (2BGA)~\cite{LinPryadko2024}, coprime and fold-transversal bicycle codes~\cite{WangMueller2024,EberhardtSteffan2024}, multivariate bicycle codes~\cite{Voss2025}, coset group-algebra codes~\cite{AydinBarg2026}, and pair-partition quasi-cyclic lifts~\cite{OkadaKasai2026,Rajpurohit2026} has populated public leaderboards such as \texttt{unitaryfoundation/qldpc-challenge}~\cite{QLDPCChallenge2026} with over 1,670 CSS codes satisfying $w \le 6$.
+Fault-tolerant quantum computation requires quantum error-correcting codes that combine high encoding rate $R=k/n$, large minimum distance $d$, and strictly bounded stabilizer check weight $w$ compatible with sparse physical connectivity. Following the demonstration of strict check weight $w=6$ bivariate bicycle (BB) codes---most notably the $[[144,12,12]]$ \emph{Gross} code with $kd^2/n = 12.00$~\cite{Bravyi2024Nature,Yoder2025TourDeGross}---an intensive 2024--2026 research effort across two-block group algebras (2BGA)~\cite{LinPryadko2024}, coprime and fold-transversal bicycle codes~\cite{WangMueller2024,EberhardtSteffan2024}, multivariate bicycle codes~\cite{Voss2025}, coset group-algebra codes~\cite{AydinBarg2026}, and pair-partition quasi-cyclic lifts~\cite{OkadaKasai2026,Rajpurohit2026} has populated the open \texttt{unitaryfoundation/\allowbreak qldpc-challenge} repository~\cite{QLDPCChallenge2026} with 5,925 codes (including 1,675 CSS codes satisfying $w \le 6$ as of commit \texttt{ddfbca85fb8b}, December 17, 2026).
 
-However, inspecting the live December 17, 2026 global CSS $w \le 6$ Pareto frontier for $n \in [36,216]$ reveals a striking certification gap: among the 104 non-dominated $(n,k,d)$ frontier entries combining~\cite{Bravyi2024Nature,LinPryadko2024,WangMueller2024,EberhardtSteffan2024,AydinBarg2026,QLDPCChallenge2026}, the overwhelming majority of high-efficiency entries---including $[[196,28,10]]$, $[[192,12,14]]$, $[[210,10,16]]$, $[[192,16,12]]$, $[[168,10,14]]$, $[[124,10,12]]$, and $[[180,8,16]]$---carry only heuristic probabilistic \texttt{upper\_bound} distance estimates rather than mathematical proofs of $d$. Computing the exact minimum distance of a binary linear or CSS code is NP-hard in general, and off-the-shelf mixed-integer linear programming (MILP) formulations rapidly stall beyond $n \approx 120, d \ge 8$.
+In \texttt{qldpc-challenge}, raw code files (\texttt{codes/*.json}) often record heuristic \texttt{upper\_bound} distance confidence, whereas exact minimum-distance certificates are archived separately in \texttt{certs/*.json}. Auditing both directories together on the 103 live CSS $w \le 6$ Pareto triples $(n,k,d)$ with $36 \le n \le 216$ and $d \ge 4$ shows that \textbf{81/103} already carry \texttt{d\_exact: true} certificates (40 SAT/DRAT proof logs, 39 exhaustive-solver certificates via Tropidist~\cite{Tropidist2026}, QEDist, or \texttt{exactA+exactB}, and 2 formal proofs), while 22/103 remain upper-bound estimates. Nevertheless, two major gaps persist: (i) significant connected parameter gaps remain open on the $n \le 216$ CSS $w \le 6$ frontier even under full direct-sum closure, and (ii) almost no non-trivial $w=6$ codes possess an end-to-end, pure-kernel formalization of their CSS algebra, quotient dimension, girth, and exact distance inside a proof assistant such as Lean~4.
 
 \subsection{Contributions}
-This paper delivers a unified algebraic, algorithmic, and formally verified solution for strict $w=6$ CSS qLDPC codes on $n \le 216$ physical qubits:
+This paper delivers an algebraically transparent, formally verified catalogue of 25 strict $w=6$ CSS qLDPC codes on $n \in [70,216]$ qubits:
 \begin{enumerate}
-  \item \textbf{17 Strictly New Exact-Proved Weight-6 World Records (Table~\ref{tab:new_records}):} Across $n \in [70,216]$, we construct 17 mutually non-dominated strict $w=6$ CSS codes that strictly enter or dominate the December 17, 2026 global CSS $w \le 6$ Pareto frontier. Highlights include $[[210,30,10]]$ (tying the highest known efficiency $kd^2/n=14.29$ while reaching $k=30$ logical qubits with girth~$6$), the girth-6 $d=9$ family $[[154,22,9]]$, $[[168,24,9]]$, $[[182,26,9]]$ ($kd^2/n=11.57$), the girth-6 $d=8$ family $[[112,16,8]]$ ($+4$ logical qubits over prior $[[112,12,8]]$ at identical $n,d,w$), $[[180,31,8]]$, $[[204,35,8]]$, $[[216,37,8]]$, girth-6 rate-$1/5$ codes $[[110,22,6]]$, $[[130,26,6]]$, $[[140,28,6]]$, plus $[[80,16,6]]$, $[[84,12,7]]$, $[[98,14,7]]$, $[[70,14,5]]$, and $(3,6)$-regular girth-6 2BGA codes $[[90,24,4]]$ and $[[150,40,4]]$.
-  \item \textbf{First Exact Certifications of 7 Landmark Weight-6 Codes + IBM Gross (Table~\ref{tab:landmarks}):} We deliver the first exact distance proofs for $[[196,28,10]]$, $[[192,12,14]]$, $[[210,10,16]]$, $[[192,16,12]]$, $[[168,10,14]]$, $[[124,10,12]]$, and $[[180,8,16]]$ (all previously uncertified upper bounds), including three new $(3,6)$-regular $\mathrm{LP}_{2\times 2}$ constructions over non-abelian semidirect products $\Z_4 \rtimes_3 \Z_{12}$ and $\Z_{21} \rtimes_8 \Z_2$ and abelian $C_4 \times C_{12}$, plus an independent exact certification of IBM's Gross code $[[144,12,12]]$.
-  \item \textbf{Pure-Kernel Lean~4.37.0 Library (Zero Mathlib, Zero \texttt{native\_decide}):} We formalize the complete mathematical theory---Dual-Complement Quotient Dimension Isomorphism, Connected-Codeword Exact Distance Theorem, Automorphism Orbit-Reduction Theorem, Pigeonhole Odd-Check Bound, and Connected-DFS Soundness---in pure Lean~4.37.0 using strictly the three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All 25 codes have machine-checked structural, exact-dimension, girth, and witness theorems; all 13 new records with $d \le 8$ have \emph{complete pure-kernel exact distance proofs} ($d_X=d_Z=d$) executing under Lean's default 200,000-heartbeat and 512-recursion-depth budgets.
-  \item \textbf{Four-Way Decoupled Zero-Float Verification:} All 25 codes are exported in three synchronized formats---JSON (\texttt{data/*.json}), standard MacKay Alist (\texttt{alist/*.alist}), and Lean~4 (\texttt{QLDPC/Records/*.lean})---with SHA-256 manifests and verified independently by Lean~4, a strict C99 Alist prover (no JSON, 8/8 adversarial tamper rejections), a pure-stdlib Julia prover parsing Lean~4 files directly (no JSON), and a Python~3 sync/paper auditor.
+  \item \textbf{15 Connected Strict Weight-6 Frontier Codes (Table~\ref{tab:new_records}, top):} Across $n \in [70,216]$, we construct and exact-certify 15 single-component connected (indecomposable) strict $w=6$ CSS codes that are mutually non-dominated and \emph{strictly non-dominated against all 1,675 CSS $w \le 6$ codes in the live December 17, 2026 \texttt{qldpc-challenge} database and its entire direct-sum closure}. Verified by exact unbounded-knapsack dynamic programming, each of the 15 codes exceeds the maximum achievable direct-sum logical dimension $k$ at its $(n,d)$ by $+1$ to $+10$ logical qubits. Highlights include $[[210,30,10]]$ ($kd^2/n=14.29$, girth~$6$, encoding $k=30$ logical qubits---$+19.05\%$ higher $kd^2/n$ than IBM's Gross code $[[144,12,12]]$ at $2.5\times$ logical capacity, though at lower distance $10 < 12$, so no general physical superiority is claimed), the girth-6 $d=9$ family $[[154,22,9]]$, $[[168,24,9]]$, $[[182,26,9]]$ ($kd^2/n=11.57$), the girth-6 $d=8$ family $[[112,16,8]]$ ($+4$ logical qubits over $[[112,12,8]]$), $[[180,31,8]]$, $[[204,35,8]]$, $[[216,37,8]]$, girth-6 rate-$1/5$ codes $[[110,22,6]]$, $[[130,26,6]]$, $[[140,28,6]]$, plus $[[80,16,6]]$, $[[84,12,7]]$, $[[98,14,7]]$, and $[[70,14,5]]$. We scope novelty strictly to the December 17, 2026 \texttt{qldpc-challenge} database and its direct-sum closure, without asserting global priority over unpublished literature.
+  \item \textbf{2 Decomposable 2BGA Lean~4 Benchmarks (Table~\ref{tab:new_records}, bottom):} We retain $[[90,24,4]]$ ($= 3 \times [[30,8,4]]$, 3 connected components) and $[[150,40,4]]$ ($= 5 \times [[30,8,4]]$, 5 connected components) strictly as fast pure-kernel Lean~4 exact-distance benchmarks (18 proof-tree nodes each), \emph{not} as frontier records: direct sums of the December 12, 2026 \texttt{qldpc-\allowbreak challenge} code $[[36,14,4]]$ (including $[[72,28,4]]$, $[[90,34,4]]$, $[[108,42,4]]$, and $[[144,56,4]]$) strictly dominate both.
+  \item \textbf{7 Independently Re-Certified Landmark Triples + Girth-8 Non-Abelian $\mathrm{LP}_{2\times 2}$ $[[192,12,14]]$ (Table~\ref{tab:landmarks}):} We independently re-certify seven landmark $w=6$ parameter triples ($[[196,28,10]]$, $[[192,12,14]]$, $[[210,10,16]]$, $[[192,16,12]]$, $[[168,10,14]]$, $[[124,10,12]]$, and $[[180,8,16]]$) plus IBM's Gross code $[[144,12,12]]$, citing their prior \texttt{d\_exact: true} certificates in \texttt{qldpc-\allowbreak challenge/\allowbreak certs/}. Alongside independent multi-language re-certification and Lean~4 structural formalization, we contribute three explicit $(3,6)$-regular $\mathrm{LP}_{2\times 2}$ realizations over $\Z_4 \rtimes_3 \Z_{12}$, $C_4 \times C_{12}$, and $\Z_{21} \rtimes_8 \Z_2$---highlighted by our non-abelian $[[192,12,14]]$ lift whose \textbf{exact Tanner girth $g_X = g_Z = 8$} is proved directly inside Lean~4's pure kernel.
+  \item \textbf{Pure-Kernel Lean~4.37.0 Library \& Hardened Four-Way Verification:} We formalize the Dual-Complement Quotient Isomorphism, Connected-Codeword Exact Distance Theorem, Automorphism Orbit-Reduction Theorem, Pigeonhole Odd-Check Bound, Connected-DFS Soundness, and Tanner Girth-$\ge 8$ Criterion in pure Lean~4.37.0 (zero Mathlib, zero \texttt{native\_decide}, default limits, and 194 audited theorems depending only on the three standard axioms \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}). Three decoupled zero-float external verifiers in strict C99 (MacKay Alist), pure-stdlib Julia (direct-Lean), and Python~3 (checking exact bipartite BFS girth, connectedness, full group-closure orbit transitivity, and 14 automated adversarial tamper rejections) independently confirm all 25 codes.
 \end{enumerate}
 
 \section{Exact Mathematical Foundations (Formalized in Lean~4)}
@@ -119,8 +119,8 @@ Let $v^\star \in \ker(H_Z) \setminus \row(H_X)$ have minimum Hamming weight amon
 Suppose for contradiction that $u \in \ker(H_Z)$ satisfies $\emptyset \neq \supp(u) \subsetneq \supp(v^\star)$. Then $0 < \wt(u) < \wt(v^\star)$ and $w := v^\star \oplus u \in \ker(H_Z)$ satisfies $\supp(w) = \supp(v^\star) \setminus \supp(u)$, so $0 < \wt(w) < \wt(v^\star)$. If $u \notin \row(H_X)$, then $u$ is a nontrivial logical operator strictly lighter than $v^\star$, contradicting minimality. If instead $u \in \row(H_X)$, then $w = v^\star \oplus u \notin \row(H_X)$ (since $v^\star \notin \row(H_X)$ and $\row(H_X)$ is closed under XOR), so $w$ is a nontrivial logical operator strictly lighter than $v^\star$, again a contradiction. If the induced Tanner subgraph on $\supp(v^\star)$ had two disconnected components $S_1 \sqcup S_2$, then every $Z$-check would meet $S_1$ and $S_2$ disjointly; since $v^\star \in \ker(H_Z)$, the indicator vector $u = \mathbf{1}_{S_1}$ would lie in $\ker(H_Z)$ with $\emptyset \neq S_1 \subsetneq \supp(v^\star)$, impossible.
 \end{proof}
 
-\subsection{Automorphism Orbit Reduction and Pigeonhole Pruning}
-To exploit algebraic symmetries without trusting any external group-construction code, we certify every automorphism directly on the raw parity-check matrices $(H_X, H_Z)$ and prove orbit reduction in Lean~4.
+\subsection{Automorphism Orbit Reduction, Pigeonhole Pruning, and Tanner Girth~\texorpdfstring{$\ge 8$}{>= 8}}
+To exploit algebraic symmetries without trusting external group-construction code, we certify every automorphism directly on the raw parity-check matrices $(H_X, H_Z)$ and prove orbit reduction in Lean~4.
 
 \begin{theorem}[Automorphism Orbit Reduction]
 \label{thm:orbits}
@@ -146,6 +146,16 @@ Let $\Delta_Z = \max_q |\{c : (H_Z)_{c,q} = 1\}|$ be the maximum column degree o
 Every odd check $c$ of $u$ must be flipped an odd number of times---hence at least once---by the qubits in $\supp(v) \setminus \supp(u)$. Each qubit in $\supp(v) \setminus \supp(u)$ participates in at most $\Delta_Z$ checks of $H_Z$, so double-counting incidences between $\supp(v) \setminus \supp(u)$ and the $\sigma(u)$ odd checks yields~\eqref{eq:pigeonhole}.
 \end{proof}
 
+\begin{proposition}[Pure-Kernel Tanner Girth~$\ge 8$ Criterion]
+\label{prop:girth8}
+\emph{(Lean~4 theorem: \texttt{QLDPC.\allowbreak girthGe8\_\allowbreak of\_\allowbreak sparse}.)}
+Let $R_0,\dots,R_{m-1} \subseteq \{0,\dots,n-1\}$ be check supports encoded as bitmasks $r_0,\dots,r_{m-1}$. Suppose (1)~$\wt(r_i \mathbin{\&} r_j) \le 1$ for all $i < j$ (zero 4-cycles), and (2)~for every ordered triple $i < j < k$, either $r_i \mathbin{\&} r_j = 0$, $r_j \mathbin{\&} r_k = 0$, $r_i \mathbin{\&} r_k = 0$, or $r_i \mathbin{\&} r_j = r_j \mathbin{\&} r_k$ (a 3-star at a single qubit). Then the bipartite Tanner graph has girth $\ge 8$: it contains neither 4-cycles nor 6-cycles $r_i - q_1 - r_j - q_2 - r_k - q_3 - r_i$ on pairwise-distinct checks $(i,j,k)$ and pairwise-distinct qubits $(q_1,q_2,q_3)$.
+\end{proposition}
+
+\begin{proof}
+By symmetry of a 6-cycle in its three check vertices, sort $(i,j,k)$ to $i' < j' < k'$ with pairwise-distinct shared qubits $q_1' \in R_{i'} \cap R_{j'}$, $q_2' \in R_{j'} \cap R_{k'}$, $q_3' \in R_{i'} \cap R_{k'}$. Then $r_{i'} \mathbin{\&} r_{j'}$, $r_{j'} \mathbin{\&} r_{k'}$, and $r_{i'} \mathbin{\&} r_{k'}$ are all nonzero, forcing $r_{i'} \mathbin{\&} r_{j'} = r_{j'} \mathbin{\&} r_{k'}$ by~(2). Consequently both distinct bits $q_1'$ and $q_2'$ are set in $r_{i'} \mathbin{\&} r_{j'}$, giving $\wt(r_{i'} \mathbin{\&} r_{j'}) \ge 2$ and contradicting~(1).
+\end{proof}
+
 \subsection{Soundness of Pure-Kernel Connected-Codeword DFS}
 Combining Theorems~\ref{thm:dim}--\ref{thm:orbits} and Lemma~\ref{lem:pigeonhole} yields our deterministic \emph{Connected-Codeword DFS} prover. For each orbit index $i \in \{0,\dots,t-1\}$, the search initializes $\mathrm{inc} = \{r_i\}$, $\mathrm{exc} = \bigcup_{j < i} O_j$, and the sorted list $\Omega$ of checks incident to $r_i$, with remaining weight budget $b = d^\star - 2$ (allowing total weight at most $d^\star - 1$). At each node:
 \begin{enumerate}
@@ -162,66 +172,69 @@ Under Theorems~\ref{thm:dim} and~\ref{thm:orbits}, if the deterministic Connecte
 
 The full proof of Theorem~\ref{thm:dfs_sound} is formalized constructively in \texttt{QLDPC/ConnectedDistance.lean} with zero \texttt{sorry} and zero external dependencies.
 
-\section{Algebraic Constructions and Strict Weight-6 Record Catalogue}
+\section{Algebraic Constructions and Strict Weight-6 Code Catalogue}
 \label{sec:catalogue}
 
 Our 25 exact-certified strict $w=6$ CSS codes span three algebraic families, each satisfying uniform stabilizer check weight $w=6$ on every $X$- and $Z$-check:
 
 \begin{enumerate}
-  \item \textbf{Girth-6 Pair-Partition Abelian Lifts (\texttt{PairPart}, 16 codes):} Constructed from base parity-check protographs of sizes $6 \times 14$ ($R=1/7$), $5 \times 12$ ($R \approx 1/6$), and a newly constructed girth-6 $4 \times 10$ base protograph ($R=1/5$) lifted over cyclic groups $\Z_P$ ($P \in \{6,\dots,18\}$) using integer $H^1$-cocycle shift vectors $c = (c_0, c_1, c_2)$~\cite{OkadaKasai2026}. Every check has weight $6$, variable-node degrees lie in $\{1,2,3\}$, and 14 of the 16 codes attain Tanner girth $g_X = g_Z = 6$ (zero 4-cycles). The cyclic shift action of $\Z_P$ provides $B \in \{10,12,14\}$ verified qubit orbits.
-  \item \textbf{Two-Block Group Algebra Codes (\texttt{2BGA}, 5 codes):} Defined over a finite group $G$ of order $m$ by $H_X = [L(a) \mid R(b)]$ and $H_Z = [R(b)^\top \mid L(a)^\top]$ with $|a|=|b|=3$~\cite{LinPryadko2024,Bravyi2024Nature}, yielding strictly $(3,6)$-regular CSS codes on $n=2m$ qubits with $2$ verified orbits (left/right blocks). This family includes our two new high-rate girth-6 records $[[90,24,4]]$ ($C_{45}$, $a=\{0,3,12\}$, $b=\{0,6,24\}$) and $[[150,40,4]]$ ($C_{75}$, $a=\{0,10,40\}$, $b=\{0,5,20\}$), the first exact certifications of $[[210,10,16]]$ ($C_{105}$, $a=\{0,4,83\}$, $b=\{0,19,50\}$) and $[[180,8,16]]$ ($C_3 \times C_{30}$, $a=\{0,36,75\}$, $b=\{0,34,83\}$), and IBM's Gross code $[[144,12,12]]$ ($C_6 \times C_{12}$).
-  \item \textbf{Generalized Lifted Products $\mathrm{LP}_{2\times 2}(A,b)$ (4 codes):} Strictly $(3,6)$-regular CSS codes on $n=4m$ qubits~\cite{PanteleevKalachev2021} defined over both abelian groups ($C_4 \times C_{12}$ for $[[192,16,12]]$; $C_{31}$ for $[[124,10,12]]$) and \emph{non-abelian semidirect products}: $\Z_4 \rtimes_3 \Z_{12}$ for our girth-6 $[[192,12,14]]$ lift ($kd^2/n=12.25$, 32 verified orbits) and $\Z_{21} \rtimes_8 \Z_2$ for $[[168,10,14]]$ ($kd^2/n=11.67$, verified with zero symmetry reduction across all 168 qubits).
+  \item \textbf{Pair-Partition Abelian Lifts (\texttt{PairPart}, 16 codes):} Constructed from base parity-check protographs of sizes $6 \times 14$ ($R=1/7$), $5 \times 12$ ($R \approx 1/6$), and a girth-6 $4 \times 10$ base protograph ($R=1/5$) lifted over cyclic groups $\Z_P$ ($P \in \{6,\dots,18\}$) using integer $H^1$-cocycle shift vectors $c = (c_0, c_1, c_2)$~\cite{OkadaKasai2026}. Every check has weight $6$, variable-node degrees lie in $\{1,2,3\}$, all 16 codes are single-component connected (indecomposable), and 14 of the 16 codes attain exact BFS Tanner girth $g_X = g_Z = 6$ (zero 4-cycles). The cyclic shift action of $\Z_P$ provides $B \in \{10,12,14\}$ verified qubit orbits.
+  \item \textbf{Two-Block Group Algebra Codes (\texttt{2BGA}, 5 codes):} Defined over a finite group $G$ of order $m$ by $H_X = [L(a) \mid R(b)]$ and $H_Z = [R(b)^\top \mid L(a)^\top]$ with $|a|=|b|=3$~\cite{LinPryadko2024,Bravyi2024Nature}, yielding strictly $(3,6)$-regular CSS codes on $n=2m$ qubits with $2$ verified orbits (left/right blocks). This family comprises two decomposable Lean~4 exact-distance benchmarks $[[90,24,4]] = 3 \times [[30,8,4]]$ ($C_{45}$, $a=\{0,3,12\}$, $b=\{0,6,24\}$, 3 connected components) and $[[150,40,4]] = 5 \times [[30,8,4]]$ ($C_{75}$, $a=\{0,10,40\}$, $b=\{0,5,20\}$, 5 connected components), independent re-certifications of the $d=16$ codes $[[210,10,16]]$ ($C_{105}$, $a=\{0,4,83\}$, $b=\{0,19,50\}$) and $[[180,8,16]]$ ($C_3 \times C_{30}$, $a=\{0,36,75\}$, $b=\{0,34,83\}$), and IBM's Gross code $[[144,12,12]]$ ($C_6 \times C_{12}$).
+  \item \textbf{Generalized Lifted Products $\mathrm{LP}_{2\times 2}(A,b)$ (4 codes):} Strictly $(3,6)$-regular connected CSS codes on $n=4m$ qubits~\cite{PanteleevKalachev2021} defined over abelian groups $C_4 \times C_{12}$ ($[[192,16,12]]$) and $C_{31}$ ($[[124,10,12]]$) as well as \emph{non-abelian semidirect products}: $\Z_4 \rtimes_3 \Z_{12}$ for our \textbf{exact girth-8} $[[192,12,14]]$ lift ($kd^2/n=12.25$, 32 verified orbits, Lean~4 \texttt{GirthGe8}), and $\Z_{21} \rtimes_8 \Z_2$ for $[[168,10,14]]$ ($kd^2/n=11.67$, verified with zero symmetry reduction across all 168 qubits).
 \end{enumerate}
 
-Tables~\ref{tab:new_records} and~\ref{tab:landmarks} present the complete catalogue of all 25 exact-certified strict $w=6$ codes, and Figures~\ref{fig:pareto} and~\ref{fig:structure} display their placement on the December 2026 global CSS $w \le 6$ frontier and their structural rate--distance--biplanarity profiles.
+Tables~\ref{tab:new_records} and~\ref{tab:landmarks} present the complete catalogue of all 25 exact-certified strict $w=6$ codes, and Figures~\ref{fig:pareto} and~\ref{fig:structure} display their placement against the live December 17, 2026 \texttt{qldpc-challenge} frontier (with accurate \texttt{certs/} status) and their structural rate--distance--biplanarity profiles.
 
 \begin{table}[t]
 \centering
-\caption{All 17 strictly new, mutually non-dominated, exact-distance-certified strict weight-6 ($w=6$) CSS qLDPC world records ($n \in [70,216]$). Every code satisfies $d_X = d_Z = d$, uniform check weight $w=6$, and strictly enters or beats the December 17, 2026 global CSS $w \le 6$ Pareto frontier~\cite{QLDPCChallenge2026,LinPryadko2024,Bravyi2024Nature}. ``Lean $d$'' distinguishes pure-kernel exact distance proofs (\textbf{Exact}) from Lean structural+dimension+witness certification (S+D+W); all 17 are exact-proved by C99 (zero-symmetry and verified-orbit), Julia, and Python.}
+\caption{Top: All \textbf{15 single-component connected strict $w=6$ CSS frontier codes} ($n \in [70,216]$), each verified $d_X = d_Z = d$, uniform $w=6$, connected ($\text{comps}=1$), and strictly non-dominated against all 1,675 CSS $w \le 6$ codes in \texttt{unitaryfoundation/qldpc-challenge} (\texttt{ddfbca85fb8b}, Dec.\ 17, 2026) \emph{and its full direct-sum closure} ($+\Delta k$ denotes margin over the maximum achievable direct-sum $k$ for $n' \le n, d' \ge d, w' \le 6$). Bottom: \textbf{2 decomposable 2BGA exact-distance Lean~4 benchmarks} (explicitly \emph{not} frontier records; dominated by direct sums of $[[36,14,4]]$~\cite{QLDPCChallenge2026}). ``Lean $d$'' distinguishes pure-kernel exact distance proofs (\textbf{Exact}) from Lean structural+dimension+witness certification (S+D+W).}
 \label{tab:new_records}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}r c r r c l c r r l@{}}
+\begin{tabular}{@{}r c r r c c l c r r l@{}}
 \toprule
-\# & $[[n,k,d]]$ & $kd^2/n$ & $k/n$ & $(g_X,g_Z)$ & Construction & Lean $d$ & C99 orb & C99 nosym & Frontier Advance (Dec 2026) \\
+\# & $[[n,k,d]]$ & $kd^2/n$ & $k/n$ & $(g_X,g_Z)$ & Cmp & Construction & Lean $d$ & C99 orb & C99 nosym & Direct-Sum Closure Status (Dec 2026) \\
 \midrule
- 1 & $[[210,30,10]]$ & 14.29 & 0.143 & $(6,6)$ & PairPart $\Z_{15}$ ($6{\times}14$) & S+D+W & 9\,ms & 157\,ms & $+2$ log.\ vs.\ $[[196,28,10]]$; ties \#1 $kd^2/n$ \\
- 2 & $[[154,22,9]]$  & 11.57 & 0.143 & $(6,6)$ & PairPart $\Z_{11}$ ($6{\times}14$) & S+D+W & 4\,ms & 40\,ms  & Beats $[[167,16,9]]$ ($-13$ phys., $+6$ log.) \\
- 3 & $[[182,26,9]]$  & 11.57 & 0.143 & $(6,6)$ & PairPart $\Z_{13}$ ($6{\times}14$) & S+D+W & 3\,ms & 43\,ms  & $-10$ phys., $+1$ dist.\ vs.\ $[[192,33,8]]$ \\
- 4 & $[[168,24,9]]$  & 11.57 & 0.143 & $(6,6)$ & PairPart $\Z_{12}$ ($6{\times}14$) & S+D+W & 4\,ms & 43\,ms  & $+8$ log.\ vs.\ $[[168,16,10]]$ at $n=168$ \\
- 5 & $[[180,31,8]]$  & 11.02 & 0.172 & $(6,6)$ & PairPart $\Z_{15}$ ($5{\times}12$) & \textbf{Exact} & $<1$\,ms & 12\,ms & $-12$ phys.\ vs.\ $[[192,33,8]]$; $+1$ log.\ vs.\ $[[150,30,8]]$ \\
- 6 & $[[204,35,8]]$  & 10.98 & 0.172 & $(6,6)$ & PairPart $\Z_{17}$ ($5{\times}12$) & \textbf{Exact} & $<1$\,ms & 13\,ms & Highest $k=35$ at $d=8, w=6$ ($n \le 204$) \\
- 7 & $[[216,37,8]]$  & 10.96 & 0.171 & $(6,6)$ & PairPart $\Z_{18}$ ($5{\times}12$) & \textbf{Exact} & $<1$\,ms & 17\,ms & Highest $k=37$ at $d=8, w=6$ ($n \le 216$) \\
- 8 & $[[112,16,8]]$  & 9.14  & 0.143 & $(6,6)$ & PairPart $\Z_8$ ($6{\times}14$)    & \textbf{Exact} & $<1$\,ms & 9\,ms  & Directly beats $[[112,12,8]]$ ($+33\%$ rate!) \\
- 9 & $[[130,26,6]]$  & 7.20  & 0.200 & $(6,6)$ & PairPart $\Z_{13}$ ($4{\times}10$) & \textbf{Exact} & $<1$\,ms & 1\,ms  & Girth-6 rate-$1/5$: $+2$ log.\ vs.\ $[[120,24,8]]$ \\
-10 & $[[110,22,6]]$  & 7.20  & 0.200 & $(6,6)$ & PairPart $\Z_{11}$ ($4{\times}10$) & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Girth-6 rate-$1/5$: $+2$ log.\ vs.\ $[[100,20,7]]$ \\
-11 & $[[140,28,6]]$  & 7.20  & 0.200 & $(6,6)$ & PairPart $\Z_{14}$ ($4{\times}10$) & \textbf{Exact} & $<1$\,ms & 2\,ms  & Girth-6 rate-$1/5$: $+4$ log.\ vs.\ $[[120,24,8]]$ \\
-12 & $[[80,16,6]]$   & 7.20  & 0.200 & $(4,4)$ & PairPart $\Z_8$ ($4{\times}10$)    & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Beats IBM $[[72,12,6]]$ ($6.00 \to 7.20$) \\
-13 & $[[84,12,7]]$   & 7.00  & 0.143 & $(6,6)$ & PairPart $\Z_6$ ($6{\times}14$)    & \textbf{Exact} & $<1$\,ms & 2\,ms  & Dominates $[[90,10,7]]$ ($-6$ phys., $+2$ log.) \\
-14 & $[[98,14,7]]$   & 7.00  & 0.143 & $(6,6)$ & PairPart $\Z_7$ ($6{\times}14$)    & \textbf{Exact} & $<1$\,ms & 2\,ms  & $+4$ log.\ vs.\ $[[90,10,7]]$; $-2$ phys.\ vs.\ $[[100,20,7]]$ \\
-15 & $[[70,14,5]]$   & 5.00  & 0.200 & $(6,4)$ & PairPart $\Z_7$ ($4{\times}10$)    & \textbf{Exact} & $<1$\,ms & $<1$\,ms & $+2$ log.\ vs.\ $[[69,12,5]]$; $-10$ phys.\ vs.\ $[[80,18,5]]$ \\
-16 & $[[90,24,4]]$   & 4.27  & 0.267 & $(6,6)$ & 2BGA $C_{45}$ ($(3,6)$-reg.)       & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Girth-6 high-rate gap fill ($R=0.267$) \\
-17 & $[[150,40,4]]$  & 4.27  & 0.267 & $(6,6)$ & 2BGA $C_{75}$ ($(3,6)$-reg.)       & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Dominates $[[160,40,4]]$ ($-10$ phys.) \\
+ 1 & $[[210,30,10]]$ & 14.29 & 0.143 & $(6,6)$ & 1 & PairPart $\Z_{15}$ ($6{\times}14$) & S+D+W & 9\,ms & 157\,ms & Non-dom.\ ($+2$ log.\ vs.\ $[[196,28,10]]$) \\
+ 2 & $[[154,22,9]]$  & 11.57 & 0.143 & $(6,6)$ & 1 & PairPart $\Z_{11}$ ($6{\times}14$) & S+D+W & 4\,ms & 40\,ms  & Non-dom.\ ($+10$ log.\ vs.\ max DS $k=12$) \\
+ 3 & $[[182,26,9]]$  & 11.57 & 0.143 & $(6,6)$ & 1 & PairPart $\Z_{13}$ ($6{\times}14$) & S+D+W & 3\,ms & 43\,ms  & Non-dom.\ ($+10$ log.\ vs.\ max DS $k=16$) \\
+ 4 & $[[168,24,9]]$  & 11.57 & 0.143 & $(6,6)$ & 1 & PairPart $\Z_{12}$ ($6{\times}14$) & S+D+W & 4\,ms & 43\,ms  & Non-dom.\ ($+8$ log.\ vs.\ max DS $k=16$) \\
+ 5 & $[[180,31,8]]$  & 11.02 & 0.172 & $(6,6)$ & 1 & PairPart $\Z_{15}$ ($5{\times}12$) & \textbf{Exact} & $<1$\,ms & 12\,ms & Non-dom.\ ($+1$ log.\ vs.\ $[[150,30,8]]$) \\
+ 6 & $[[204,35,8]]$  & 10.98 & 0.172 & $(6,6)$ & 1 & PairPart $\Z_{17}$ ($5{\times}12$) & \textbf{Exact} & $<1$\,ms & 13\,ms & Non-dom.\ ($+1$ log.\ vs.\ max DS $k=34$) \\
+ 7 & $[[216,37,8]]$  & 10.96 & 0.171 & $(6,6)$ & 1 & PairPart $\Z_{18}$ ($5{\times}12$) & \textbf{Exact} & $<1$\,ms & 17\,ms & Non-dom.\ ($+1$ log.\ vs.\ max DS $k=36$) \\
+ 8 & $[[112,16,8]]$  & 9.14  & 0.143 & $(6,6)$ & 1 & PairPart $\Z_8$ ($6{\times}14$)    & \textbf{Exact} & $<1$\,ms & 9\,ms  & Non-dom.\ ($+4$ log.\ vs.\ $[[112,12,8]]$) \\
+ 9 & $[[130,26,6]]$  & 7.20  & 0.200 & $(6,6)$ & 1 & PairPart $\Z_{13}$ ($4{\times}10$) & \textbf{Exact} & $<1$\,ms & 1\,ms  & Non-dom.\ ($+2$ log.\ vs.\ $[[120,24,8]]$) \\
+10 & $[[110,22,6]]$  & 7.20  & 0.200 & $(6,6)$ & 1 & PairPart $\Z_{11}$ ($4{\times}10$) & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Non-dom.\ ($+2$ log.\ vs.\ $[[100,20,7]]$) \\
+11 & $[[140,28,6]]$  & 7.20  & 0.200 & $(6,6)$ & 1 & PairPart $\Z_{14}$ ($4{\times}10$) & \textbf{Exact} & $<1$\,ms & 2\,ms  & Non-dom.\ ($+4$ log.\ vs.\ $[[120,24,8]]$) \\
+12 & $[[80,16,6]]$   & 7.20  & 0.200 & $(4,4)$ & 1 & PairPart $\Z_8$ ($4{\times}10$)    & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Non-dom.\ ($+4$ log.\ vs.\ $[[72,12,6]]$) \\
+13 & $[[84,12,7]]$   & 7.00  & 0.143 & $(6,6)$ & 1 & PairPart $\Z_6$ ($6{\times}14$)    & \textbf{Exact} & $<1$\,ms & 2\,ms  & Non-dom.\ ($+4$ log.\ vs.\ $[[70,8,7]]$) \\
+14 & $[[98,14,7]]$   & 7.00  & 0.143 & $(6,6)$ & 1 & PairPart $\Z_7$ ($6{\times}14$)    & \textbf{Exact} & $<1$\,ms & 2\,ms  & Non-dom.\ ($+4$ log.\ vs.\ $[[90,10,7]]$) \\
+15 & $[[70,14,5]]$   & 5.00  & 0.200 & $(6,4)$ & 1 & PairPart $\Z_7$ ($4{\times}10$)    & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Non-dom.\ ($+2$ log.\ vs.\ $[[69,12,5]]$) \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Decomposable 2BGA Exact-Distance Lean~4 Benchmarks (NOT Frontier Records; Dominated by Direct Sums of $[[36,14,4]]$~\cite{QLDPCChallenge2026})}} \\
+\midrule
+16 & $[[90,24,4]]$   & 4.27  & 0.267 & $(6,6)$ & 3 & 2BGA $C_{45}$ ($3 \times [[30,8,4]]$) & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Dom.\ by $2{\times}[[36,14,4]]=[[72,28,4]]$ \\
+17 & $[[150,40,4]]$  & 4.27  & 0.267 & $(6,6)$ & 5 & 2BGA $C_{75}$ ($5 \times [[30,8,4]]$) & \textbf{Exact} & $<1$\,ms & $<1$\,ms & Dom.\ by $3{\times}[[36,14,4]]=[[108,42,4]]$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{table}[t]
 \centering
-\caption{First exact minimum-distance certifications of 7 landmark December 2026 weight-6 CSS frontier codes (all listed solely as uncertified \texttt{upper\_bound} in~\cite{QLDPCChallenge2026}) plus IBM's canonical Gross code $[[144,12,12]]$ benchmark~\cite{Bravyi2024Nature}. Every code has exact $d_X=d_Z=d$, $w=6$, and is independently exact-certified by both C99 (Alist) and Julia (direct-Lean), with Lean~4 certifying orthogonality, $w=6$, exact dimension $k$, girth~$6$ ($c_4=0$), and explicit witnesses.}
+\caption{Independent multi-language re-certification and Lean~4 structural/girth formalization of 7 landmark $w=6$ CSS parameter triples plus IBM's canonical Gross code $[[144,12,12]]$~\cite{Bravyi2024Nature}. Every parameter triple already carries a prior \texttt{d\_exact: true} certificate in \texttt{qldpc-challenge/certs/} (cited explicitly); no claim of first exact certification is made. Code~\#19 is a novel non-abelian $\mathrm{LP}_{2\times 2}$ lift with exact bipartite BFS girth $(8,8)$ formally proved to satisfy \texttt{GirthGe8} in Lean~4.37.0. All 8 codes are single-component connected ($\text{comps}=1$).}
 \label{tab:landmarks}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}r c r c l r r r l@{}}
 \toprule
-\# & $[[n,k,d]]$ & $kd^2/n$ & $(g_X,g_Z)$ & Construction (Group) & Orbits & C99 orb & Julia & Note / Novelty \\
+\# & $[[n,k,d]]$ & $kd^2/n$ & $(g_X,g_Z)$ & Our Construction (Group) & Orbits & C99 orb & Julia & Prior \texttt{certs/} Provenance \& Note \\
 \midrule
-18 & $[[196,28,10]]$ & 14.29 & $(6,6)$ & PairPart $\Z_{14}$ ($6{\times}14$)     & 14  & 12\,ms    & 10\,ms    & First exact proof (C99 nosym: 150\,ms) \\
-19 & $[[192,12,14]]$ & 12.25 & $(6,6)$ & $\mathrm{LP}_{2\times 2}$ ($\Z_4 \rtimes_3 \Z_{12}$) & 32  & 689\,ms   & 579\,ms   & \textbf{New non-abelian} girth-6 lift; first exact proof \\
-20 & $[[210,10,16]]$ & 12.19 & $(6,6)$ & 2BGA ($C_{105}$)                       & 2   & 3,286\,ms & 4,116\,ms & First exact proof of $d=16$ frontier code \\
-21 & $[[192,16,12]]$ & 12.00 & $(6,6)$ & $\mathrm{LP}_{2\times 2}$ ($C_4 \times C_{12}$) & 4 & 21\,ms   & 88\,ms    & \textbf{New $(3,6)$-reg.\ lift}; C99 nosym: 405\,ms \\
-22 & $[[168,10,14]]$ & 11.67 & $(4,4)$ & $\mathrm{LP}_{2\times 2}$ ($\Z_{21} \rtimes_8 \Z_2$) & 168 & 3,002\,ms & 3,372\,ms & \textbf{New non-abelian} lift; zero-sym (168 orbs!) \\
-23 & $[[124,10,12]]$ & 11.61 & $(6,6)$ & $\mathrm{LP}_{2\times 2}$ ($C_{31}$)   & 4   & 27\,ms    & 24\,ms    & First exact proof (C99 nosym: 350\,ms) \\
-24 & $[[180,8,16]]$  & 11.38 & $(6,6)$ & 2BGA ($C_3 \times C_{30}$)             & 2   & 3,676\,ms & 6,517\,ms & First exact proof of $d=16$ coprime BB~\cite{WangMueller2024} \\
-25 & $[[144,12,12]]$ & 12.00 & $(6,6)$ & 2BGA ($C_6 \times C_{12}$)             & 2   & 32\,ms    & 20\,ms    & IBM Gross benchmark (C99 nosym: 418\,ms) \\
+18 & $[[196,28,10]]$ & 14.29 & $(6,6)$ & PairPart $\Z_{14}$ ($6{\times}14$)     & 14  & 12\,ms    & 10\,ms    & Prior: Tropidist~\cite{Tropidist2026} (C99 nosym: 150\,ms) \\
+19 & $[[192,12,14]]$ & 12.25 & $\mathbf{(8,8)}$ & Novel $\mathrm{LP}_{2\times 2}$ ($\Z_4 \rtimes_3 \Z_{12}$) & 32  & 689\,ms   & 428\,ms   & Prior: \texttt{exactA+exactB} (2BGA); \textbf{Lean \texttt{GirthGe8}!} \\
+20 & $[[210,10,16]]$ & 12.19 & $(6,6)$ & 2BGA ($C_{105}$)                       & 2   & 3,286\,ms & 4,116\,ms & Prior: Tropidist~\cite{Tropidist2026}; indep.\ re-cert. \\
+21 & $[[192,16,12]]$ & 12.00 & $(6,6)$ & Novel $\mathrm{LP}_{2\times 2}$ ($C_4 \times C_{12}$) & 4 & 21\,ms   & 88\,ms    & Prior: CMS+\texttt{drat-trim} (2BGA); nosym 405\,ms \\
+22 & $[[168,10,14]]$ & 11.67 & $(4,4)$ & Novel $\mathrm{LP}_{2\times 2}$ ($\Z_{21} \rtimes_8 \Z_2$) & 168 & 3,002\,ms & 3,372\,ms & Prior: QEDist (CLP); zero-sym (168 orbs) \\
+23 & $[[124,10,12]]$ & 11.61 & $(6,6)$ & $\mathrm{LP}_{2\times 2}$ ($C_{31}$)   & 4   & 27\,ms    & 24\,ms    & Prior: QEDist ($\mathrm{LP}_{2\times 2}$); nosym 350\,ms \\
+24 & $[[180,8,16]]$  & 11.38 & $(6,6)$ & 2BGA ($C_3 \times C_{30}$)             & 2   & 3,676\,ms & 6,517\,ms & Prior: Tropidist~\cite{Tropidist2026} (coprime BB~\cite{WangMueller2024}) \\
+25 & $[[144,12,12]]$ & 12.00 & $(6,6)$ & 2BGA ($C_6 \times C_{12}$)             & 2   & 32\,ms    & 20\,ms    & IBM Gross; prior CMS+\texttt{drat-trim}; nosym 418\,ms \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -229,58 +242,58 @@ Tables~\ref{tab:new_records} and~\ref{tab:landmarks} present the complete catalo
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_qldpc_w6_pareto.pdf}
-  \caption{Global strict $w \le 6$ CSS qLDPC frontier for $n \in [36,216]$. (a)~Encoding efficiency $kd^2/n$ versus physical qubit count $n$, comparing the December 17, 2026 combined baseline frontier (gray circles: uncertified upper bounds; blue squares: prior exact), IBM's \emph{Nature} 2024 BB codes (navy diamonds), our 7 first-exact-certified landmark codes (emerald triangles), and our 17 strictly new exact-proved $w=6$ world records (vermilion stars). (b)~Logical capacity $k$ versus exact minimum distance $d$ across $n \le 216$.}
+  \caption{Live December 17, 2026 strict $w \le 6$ CSS qLDPC frontier for $n \in [36,216]$ (\texttt{qldpc-challenge} commit \texttt{ddfbca85fb8b}). (a)~Encoding efficiency $kd^2/n$ versus physical qubits $n$, accurately displaying all 81/103 prior \texttt{certs/} exact-certified reference points (blue squares) and 22/103 upper-bound-only points (gray circles), IBM's \emph{Nature} 2024 BB codes (navy diamonds), our 7 independently re-certified landmarks (emerald triangles, highlighting girth-8 $[[192,12,14]]$), our 15 connected direct-sum-non-dominated frontier codes (vermilion stars, highlighting $[[210,30,10]]$ at $kd^2/n=14.29$), and the 2 decomposable Lean~4 benchmarks (hollow gray markers, explicitly non-Pareto). (b)~Logical capacity $k$ versus exact minimum distance $d$ across $n \le 216$.}
   \label{fig:pareto}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_tanner_girth_efficiency.pdf}
-  \caption{Structural properties of all 25 exact-certified strict $w=6$ CSS codes. (a)~Encoding rate $R=k/n$ versus relative distance $\delta=d/n$, grouped by algebraic family and Tanner girth ($22/25$ codes have girth~$6$ with zero 4-cycles). (b)~Euler bipartite biplanarity edge ratio $|E|/[2(2|V|-4)]$ across all 25 codes: every $w=6$ code sits strictly in $[0.68,0.76] < 1.0$, whereas strict $w=8$ codes exceed $1.0$ and are necessarily non-biplanar.}
+  \caption{Structural properties of all 25 exact-certified strict $w=6$ CSS codes. (a)~Encoding rate $R=k/n$ versus relative distance $\delta=d/n$, grouped by algebraic family and exact bipartite BFS girth (21 codes with girth~$6$, 1 non-abelian $\mathrm{LP}_{2\times 2}$ code $[[192,12,14]]$ with exact girth~$8$, and 3 codes with $c_4 > 0$). (b)~Euler bipartite biplanarity edge ratio $|E|/[2(2|V|-4)]$ across all 25 codes: every $w=6$ code sits strictly in $[0.672,0.75843] < 1.0$ ($[0.672,0.75610]$ across the 23 connected codes), whereas strict $w=8$ codes exceed $1.0$ and are necessarily non-biplanar.}
   \label{fig:structure}
 \end{figure}
 
-\subsection{Highlights of the New Frontier Families}
-Three concrete parameter regions illustrate the impact of our new constructions:
+\subsection{Highlights of the Frontier Families and Girth-8 Discovery}
+Three concrete observations stand out from Tables~\ref{tab:new_records} and~\ref{tab:landmarks}:
 \begin{itemize}
-  \item \textbf{All-Time Efficiency Tie at $k=30$ ($[[210,30,10]]$):} Extending the girth-6 $6\times 14$ Pair-Partition template from $\Z_{14}$ ($[[196,28,10]]$) to $\Z_{15}$ with shift cocycle $c=(10,4,1)$ yields $[[210,30,10]]$, preserving exact girth~$6$ ($c_4^X = c_4^Z = 0$) and $kd^2/n = 14.29$ while encoding 30 logical qubits---more than double the logical capacity of IBM's Gross code at the same check weight $w=6$.
-  \item \textbf{Filling the $d=9$ and $d=8$ High-Capacity Frontier:} Previously, no $w \le 6$ CSS code on $n \le 216$ qubits combined $k \ge 18$ with $d \ge 9$ below $n=196$, nor $k \ge 34$ with $d \ge 8$. Our girth-6 lifts over $\Z_{11}, \Z_{12}, \Z_{13}$ ($[[154,22,9]]$, $[[168,24,9]]$, $[[182,26,9]]$) and $\Z_{15}, \Z_{17}, \Z_{18}$ ($[[180,31,8]]$, $[[204,35,8]]$, $[[216,37,8]]$) densely populate both regimes, while $[[112,16,8]]$ directly dominates prior $[[112,12,8]]$ by $+4$ logical qubits ($+33\%$) at identical $n=112, d=8, w=6$.
-  \item \textbf{Non-Abelian $(3,6)$-Regular $\mathrm{LP}_{2\times 2}$ Landmarks:} For $[[192,12,14]]$ ($kd^2/n=12.25$) and $[[168,10,14]]$ ($kd^2/n=11.67$), prior leaderboard entries came from abelian generalized bicycle or coset constructions with uncertified distance upper bounds. Our semidirect product $\mathrm{LP}_{2\times 2}$ constructions over $\Z_4 \rtimes_3 \Z_{12}$ and $\Z_{21} \rtimes_8 \Z_2$ realize strictly $(3,6)$-regular matrices (girth~$6$ for $[[192,12,14]]$) with exact machine-verified distances $d_X = d_Z = 14$.
+  \item \textbf{Connected Frontier Codes Under Direct-Sum Closure ($d \in \{5,\dots,10\}$):} Extending the girth-6 $6\times 14$ Pair-Partition template from $\Z_{14}$ ($[[196,28,10]]$) to $\Z_{15}$ with shift cocycle $c=(10,4,1)$ yields the single-component connected code $[[210,30,10]]$, preserving exact BFS girth~$6$ ($c_4^X = c_4^Z = 0$) and $kd^2/n = 14.29$ while encoding $30$ logical qubits ($+19.05\%$ higher $kd^2/n$ than IBM's Gross code $[[144,12,12]]$, though with lower distance $10 < 12$, so no general physical superiority is claimed). Likewise, our girth-6 $d=9$ lifts over $\Z_{11}$, $\Z_{12}$, and $\Z_{13}$ ($[[154,22,9]]$, $[[168,24,9]]$, and $[[182,26,9]]$) and our $d=8$ lifts over $\Z_{15}$, $\Z_{17}$, and $\Z_{18}$ ($[[180,31,8]]$, $[[204,35,8]]$, and $[[216,37,8]]$) plus $[[112,16,8]]$ ($+4$ logical qubits over $[[112,12,8]]$) remain strictly non-dominated even when all 1,675 CSS $w \le 6$ codes in \texttt{qldpc-challenge} are closed under arbitrary direct sums.
+  \item \textbf{Pure-Kernel Girth-8 Non-Abelian $\mathrm{LP}_{2\times 2}$ Realization of $[[192,12,14]]$:} Running true bipartite shortest-cycle BFS (rather than inferring girth~$6$ from $c_4 = 0$) reveals that our non-abelian $\Z_4 \rtimes_3 \Z_{12}$ lift of $[[192,12,14]]$ achieves \textbf{exact Tanner girth $g_X = g_Z = 8$} (zero 4-cycles \emph{and} zero 6-cycles). Using Proposition~\ref{prop:girth8}, we prove \texttt{GirthGe8} for both $H_X$ and $H_Z$ directly inside Lean~4.37.0's pure kernel. We note transparently that permutation-equivalence between our $\mathrm{LP}_{2\times 2}$ matrices and the existing \texttt{qldpc-\allowbreak challenge} 2BGA/CLP matrices at $[[192,12,14]]$, $[[192,16,12]]$, and $[[168,10,14]]$ is not claimed unless tested (and indeed the existing \texttt{qldpc-\allowbreak challenge} 2BGA code $[[192,12,14]]$ over $\mathrm{SmallGroup}(96,17)$ also attains BFS girth $(8,8)$).
+  \item \textbf{Connectedness Audit and Reclassification of $[[90,24,4]]$ and $[[150,40,4]]$:} Explicitly computing Tanner connected components shows that all 15 codes in the top block of Table~\ref{tab:new_records} and all 8 codes in Table~\ref{tab:landmarks} are strictly connected ($\text{comps}=1$), whereas our cyclic 2BGA $d=4$ benchmarks $[[90,24,4]]$ and $[[150,40,4]]$ split into $3$ and $5$ disjoint copies of $[[30,8,4]]$ and are strictly dominated by direct sums of \texttt{qldpc-challenge}'s $[[36,14,4]]$ (December 12, 2026). Both are therefore classified strictly as decomposable Lean~4 exact-distance benchmarks rather than frontier records.
 \end{itemize}
 
-\section{Pure-Kernel Lean~4.37.0 Formalization and Four-Way Decoupled Verification}
+\section{Pure-Kernel Lean~4.37.0 Formalization and Four-Way Verification}
 \label{sec:verification}
 
 \subsection{Pure-Kernel Engineering Under Default Lean~4.37.0 Limits}
 A frequent shortcut in computer-assisted Lean~4 formalizations is invoking \texttt{native\_decide} (which introduces the opaque compiler trust axiom \texttt{Lean.ofReduceBool}) or raising \texttt{maxHeartbeats} and \texttt{maxRecDepth} by orders of magnitude. We forbid \emph{all} such shortcuts: every single proof in our repository compiles under Lean~4.37.0's unmodified defaults (\texttt{maxRecDepth = 512}, \texttt{maxHeartbeats = 200000}), with \textbf{zero Mathlib} dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings.
 
-Achieving pure-kernel reduction on $216$-qubit parity-check matrices and $18{,}000$-node branch-and-bound proof trees under default kernel limits required five concrete engineering techniques implemented in \texttt{QLDPC/CSSCore.lean} and \texttt{QLDPC/ConnectedDistance.lean}:
+Achieving pure-kernel reduction on $216$-qubit parity-check matrices, girth-8 triple scans, and $18{,}000$-node branch-and-bound proof trees under default kernel limits uses five engineering techniques in \texttt{QLDPC/CSSCore.lean} and \texttt{QLDPC/ConnectedDistance.lean}:
 \begin{enumerate}
-  \item \textbf{Balanced 8-Way Reductions and 8-Stride Lookups:} Standard \texttt{List.foldl} is call-by-name in Lean's kernel \texttt{whnf}, building linear-depth expression trees on length-65 logical supports or 105-row matrices. Replacing linear folds with balanced 8-way reductions (\texttt{xorMap8}, \texttt{xorBool8}) and 8-stride indexed lookups (\texttt{getD8}) cuts stack depth by $8\times$ while preserving short inductive equivalence lemmas (\texttt{xorMap8\_eq\_foldl}, \texttt{getD8\_eq\_getD}).
-  \item \textbf{Depth-8 Divide-and-Conquer Ranges and Binary Lookup Trees:} All coordinate loops (\texttt{allRange}, \texttt{popcountFast}, \texttt{dotF2Fast}, \texttt{applyPermFast}) and check/qubit incidence tables (\texttt{BTree.build 8}) have recursion depth at most $8$ for all $n \le 256$.
-  \item \textbf{Sparse $O(6)$ Checkers and $O(1)$ Bitmask Dual-Complement Checks:} Orthogonality, uniform check weight $w=6$, 4-cycle freedom, and symplectic pairing are verified directly on sorted sparse supports (\texttt{dotSparse}, \texttt{interSparse}), while Theorem~\ref{thm:dim} checks RREF/dual-complement diagonality in $O(1)$ bitwise ANDs over 16-element chunked lists (\texttt{dualChunksMask}, \texttt{strictAscChunks}).
+  \item \textbf{Balanced 8-Way Reductions and 8-Stride Lookups:} Replacing linear \texttt{List.foldl} folds with balanced 8-way reductions (\texttt{xorMap8}, \texttt{xorBool8}) and 8-stride indexed lookups (\texttt{getD8}) cuts kernel stack depth by $8\times$ while preserving short inductive equivalence lemmas.
+  \item \textbf{Depth-8 Divide-and-Conquer Ranges and Binary Lookup Trees:} All coordinate loops (\texttt{allRange}, \texttt{popcountFast}, \texttt{dotF2Fast}, \texttt{applyPermFast}) and incidence tables (\texttt{BTree.build 8}) have recursion depth at most $8$ for all $n \le 256$.
+  \item \textbf{Sparse $O(6)$ Checkers, $O(1)$ Dual-Complement Bitmasks, and Fast Girth-8 Bitmask Filtering:} Orthogonality, uniform $w=6$, 4-cycle freedom, and symplectic pairing are checked on sorted sparse supports (\texttt{dotSparse}, \texttt{interSparse}); Theorem~\ref{thm:dim} checks RREF/dual-complement diagonality in $O(1)$ bitwise ANDs; and Proposition~\ref{prop:girth8} skips disjoint row pairs $(r_i \mathbin{\&} r_j = 0)$ in one primitive \texttt{Nat.land} step, certifying both $H_X$ and $H_Z$ of $[[192,12,14]]$ as girth $\ge 8$ in seconds.
   \item \textbf{Non-Mutual Structural Recursion for Connected-DFS:} Factoring the branching loop into a non-mutual structurally recursive helper \texttt{branchFreeAux} avoids \texttt{WellFounded.fix} reduction barriers, enabling \texttt{by decide} to evaluate \texttt{checkConnectedDFSOrbits} directly inside Lean's kernel.
   \item \textbf{Compact Automorphism Word Bases:} Including a single step power $\sigma^{\lfloor\sqrt{|O|}\rfloor}$ alongside each cyclic generator keeps every orbit word length $\le 15$ while bounding the generator count at $\le 2$ per code.
 \end{enumerate}
 
-Every one of our 192 audited theorems in \texttt{QLDPC/Audit.lean}---including all 9 core and top-level theorems, all 13 pure-kernel exact-distance theorems, and all structural, exact-dimension, girth, and witness theorems across all 25 codes---passes \texttt{\#print axioms} depending strictly on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Every one of our \textbf{194 audited theorems} in \texttt{QLDPC/Audit.lean}---including all 9 core and top-level theorems, all 13 pure-kernel exact-distance theorems, both \texttt{GirthGe8} theorems for $[[192,12,14]]$, and all structural, exact-dimension, girth-$\ge 6$, and witness theorems across all 25 codes---passes \texttt{\#print axioms} depending strictly on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 
-\subsection{Scope of Formal Certification and Verification Coverage Matrix}
-We maintain strict transparency regarding what is proved inside Lean~4's kernel versus what is proved by our decoupled external exact verifiers. Table~\ref{tab:coverage} summarizes the verification coverage across all four independent chains, and Figure~\ref{fig:scaling} plots proof-tree node counts and wall-clock runtimes across all 25 codes.
+\subsection{Scope of Formal Certification and Hardened Verification Matrix}
+We maintain strict transparency regarding what is proved inside Lean~4's kernel versus what is proved by our decoupled external exact verifiers. Table~\ref{tab:coverage} summarizes coverage across all four independent chains, and Figure~\ref{fig:scaling} plots proof-tree node counts and wall-clock runtimes across all 25 codes.
 
 \begin{table}[t]
 \centering
-\caption{Formal Verification Coverage Matrix across all 4 genuinely decoupled zero-float chains. Every code is archived in three bit-for-bit synchronized formats (\texttt{data/*.json} $\equiv$ \texttt{alist/*.alist} $\equiv$ \texttt{QLDPC/Records/*.lean}).}
+\caption{Formal Verification Coverage Matrix across all 4 genuinely decoupled zero-float chains (v1.1.0). Every code is archived in three bit-for-bit synchronized formats (\texttt{data/*.json} $\equiv$ \texttt{alist/*.alist} $\equiv$ \texttt{QLDPC/Records/*.lean}).}
 \label{tab:coverage}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l l c c c c@{}}
 \toprule
-Verification Chain & Direct Input Format & Codes & Struct.\ + Dim.\ + Wit. & Exact Distance $(d_X, d_Z)$ & Runtime \\
+Verification Chain & Direct Input Format & Codes & Struct., Dim., BFS Girth, Cmp & Exact Distance $(d_X, d_Z)$ & Tamper Tests / Runtime \\
 \midrule
-\textbf{Chain 1: Lean 4.37.0 (pure kernel)} & \texttt{QLDPC/Records/*.lean} & 25/25 & 25/25 (incl.\ 22 girth-6) & \textbf{13/25} (all $d \le 8$ records) & \texttt{lake build} \\
-\textbf{Chain 2: Strict C99 (\texttt{-Werror})} & \texttt{alist/*\_h\{x,z\}.alist} & 25/25 & 25/25 & \textbf{25/25} (22 zero-sym + 3 aut) & 10.8\,s orb / 15.5\,s def \\
-\textbf{Chain 3: Pure-Stdlib Julia} & \texttt{QLDPC/Records/*.lean} & 25/25 & 25/25 & \textbf{25/25} (verified orbits) & 14.9\,s total \\
-\textbf{Chain 4: Python 3 Stdlib} & \texttt{data/*.json} + SHA-256 & 25/25 & 25/25 + 3-way sync & \textbf{18/25} (all $d \le 10$ codes) & 1.64\,s total \\
+\textbf{Chain 1: Lean 4.37.0 (kernel)} & \texttt{QLDPC/Records/*.lean} & 25/25 & 25/25 (+22 $g{\ge}6$, \textbf{2 $g{\ge}8$}) & \textbf{13/25} (11 conn.\ + 2 bench.) & \texttt{lake build} (194 thms) \\
+\textbf{Chain 2: Strict C99 (\texttt{-Werror})} & \texttt{alist/*\_h\{x,z\}.alist} & 25/25 & 25/25 (BFS girth + comps) & \textbf{25/25} (22 zero-sym + 3 aut) & \textbf{8/8} reject / 11.8\,s orb \\
+\textbf{Chain 3: Pure-Stdlib Julia} & \texttt{QLDPC/Records/*.lean} & 25/25 & 25/25 (BFS girth + comps + orb) & \textbf{25/25} (verified orbits) & 12--15\,s total \\
+\textbf{Chain 4: Python 3 Stdlib} & \texttt{data/*.json} + SHA-256 & 25/25 & 25/25 + 3-way + aut-trans & \textbf{18/25} (all $d \le 10$ codes) & \textbf{6/6} reject / 0.84\,s \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -288,11 +301,18 @@ Verification Chain & Direct Input Format & Codes & Struct.\ + Dim.\ + Wit. & Exa
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_connected_prover_scaling.pdf}
-  \caption{Exact Connected-Codeword prover scaling across all 25 strict $w=6$ CSS codes. (a)~Total orbit-reduced Connected-DFS proof-tree nodes ($X+Z$) versus certified minimum distance $d$: all 13 new records with $d \le 8$ ($\le 18.8\text{k}$ nodes, shaded green) are proved exact directly inside Lean~4.37.0's pure kernel under default limits; the remaining 12 codes ($d \in [9,16]$, up to $51.1\text{M}$ nodes) are proved exact by both C99 and Julia. (b)~Wall-clock runtime comparison across C99 (verified-orbit and zero-symmetry), Julia direct-Lean, Python stdlib, and HiGHS binary MILP, showing a ${\sim}10^4\times$ speedup over MILP on $[[112,16,8]]$.}
+  \caption{Exact Connected-Codeword prover scaling across all 25 strict $w=6$ CSS codes. (a)~Total orbit-reduced Connected-DFS proof-tree nodes ($X+Z$) versus certified minimum distance $d$: all 13 codes with $d \le 8$ ($\le 18.8\text{k}$ nodes, shaded green: 11 connected frontier codes plus 2 decomposable benchmarks) are proved exact directly inside Lean~4.37.0's pure kernel under default limits; the remaining 12 codes ($d \in [9,16]$, up to $51.1\text{M}$ nodes) are proved exact by both C99 and Julia. (b)~Wall-clock runtime comparison across C99 (verified-orbit and zero-symmetry), Julia direct-Lean, Python stdlib, and HiGHS binary MILP, showing a ${\sim}10^4\times$ speedup over MILP on $[[112,16,8]]$.}
   \label{fig:scaling}
 \end{figure}
 
-Crucially, there is \emph{zero shared JSON bottleneck}: Chain~2 (\texttt{c99/verify\_qldpc\_alist.c}, compiled with \texttt{gcc -std=c99 -O2 -Wall -Wextra -Werror}, zero floating-point types) parses standard MacKay \texttt{.alist} files directly, while Chain~3 (\texttt{julia/verify\_qldpc\_lean.jl}, zero external packages) parses the Lean~4 source files \texttt{QLDPC/Records/Code\_*.lean} directly. Furthermore, an automated negative tamper suite (\texttt{python/test\_c99\_negative.py}) applies 8 adversarial mutations to valid \texttt{.alist} inputs (broken CSS orthogonality, $w=7$ row weight, out-of-bounds qubit index, inconsistent row/column incidence, wrong $k$, overclaimed $d_X$, underclaimed $d_Z$, and malformed tokens) and asserts 8/8 non-zero rejections alongside acceptance of the untampered control. Because all three external implementations share the same deterministic MRV selection order, their exact Connected-DFS proof-tree node counts agree \emph{to the exact integer} across C99, Julia, and Python on every code (for example, $205{,}398$ $X$-nodes and $207{,}546$ $Z$-nodes for IBM's Gross code $[[144,12,12]]$, certified in $32$\,ms in C99 and $20$\,ms in Julia; and $103{,}665$ $X$-nodes and $120{,}147$ $Z$-nodes for our flagship record $[[210,30,10]]$, certified in $9$\,ms in C99 and $10$\,ms in Julia).
+Crucially, there is \emph{zero shared JSON bottleneck}: Chain~2 (\texttt{c99/verify\_qldpc\_alist.c}, compiled with \texttt{gcc -std=c99 -O2 -Wall -Wextra -Werror}, zero floating-point types) parses standard MacKay \texttt{.alist} files directly, while Chain~3 (\texttt{julia/verify\_qldpc\_lean.jl}, zero external packages) parses \texttt{QLDPC/Records/Code\_*.lean} directly. All three external verifiers compute \emph{true bipartite shortest-cycle BFS girth} and \emph{exact CSS Tanner connected components}, and Python additionally verifies \emph{exact group-closure automorphism orbit transitivity} (confirming that the orbits generated by $\langle\texttt{aut\_generators}\rangle$ partition $\{0,\dots,n-1\}$ disjointly and match \texttt{orbits}, \texttt{orbit\_reps}, and Lean's \texttt{orbits} identically).
+
+Two automated adversarial tamper suites enforce fail-closed behavior (14/14 rejections total):
+\begin{itemize}
+  \item \texttt{python/test\_c99\_negative.py} applies 8 adversarial mutations to valid \texttt{.alist} files (broken CSS orthogonality, $w=7$, out-of-bounds index, inconsistent row/column incidence, wrong $k$, overclaimed $d_X$, underclaimed $d_Z$, malformed tokens) and asserts 8/8 rejections.
+  \item \texttt{python/test\_python\_negative.py} applies 6 adversarial mutations to temporary copies \emph{with recomputed \texttt{SHA256SUMS.txt}} (artificial single orbit \texttt{orbit\_reps=[0]}, fictitious \texttt{girth\_X=123}, invalid automorphism generator, false connectedness claim \texttt{num\_components=1} on $[[90,24,4]]$, stale paper girth table entry in \texttt{-{-}check-paper}, and 3-way synchronized non-orthogonal $H_X$) and asserts 6/6 rejections.
+\end{itemize}
+Because all three external provers share the same deterministic MRV selection order, their exact Connected-DFS proof-tree node counts agree \emph{to the exact integer} across C99, Julia, and Python on every code (e.g., $205{,}398$ $X$-nodes and $207{,}546$ $Z$-nodes for IBM's Gross code $[[144,12,12]]$, and $103{,}665$ $X$-nodes and $120{,}147$ $Z$-nodes for $[[210,30,10]]$).
 
 \section{Hardware Realizability Scope and Explicit Caveats}
 \label{sec:caveats}
@@ -300,27 +320,27 @@ Crucially, there is \emph{zero shared JSON bottleneck}: Chain~2 (\texttt{c99/ver
 Three structural invariants motivate our exclusive focus on strict $w=6$ CSS codes:
 \begin{enumerate}
   \item \textbf{Uniform Check Weight $w=6$:} Every $X$- and $Z$-stabilizer across all 25 codes acts on exactly $6$ data qubits, matching the weight-6 syndrome-extraction budget of IBM's Gross code~\cite{Bravyi2024Nature}.
-  \item \textbf{Zero 4-Cycles (Girth $6$):} 22 of our 25 codes (including 15 of the 17 new records and 6 of the 7 landmarks) achieve Tanner girth $g_X = g_Z = 6$ ($c_4^X = c_4^Z = 0$), removing the shortest trapping cycles that degrade belief-propagation (BP) decoding.
-  \item \textbf{Euler Bipartite Biplanarity Slack:} For a bipartite Tanner graph $G=(V,E)$ with $|V| = n + m_X + m_Z$ and $|E| = 6(m_X + m_Z)$, a necessary condition for thickness-$2$ (biplanar) routing is $|E| \le 2(2|V|-4)$~\cite{Bravyi2024Nature}. As shown in Figure~\ref{fig:structure}(b), every one of our 25 strict $w=6$ codes sits comfortably below this bound with ratio $|E|/[2(2|V|-4)] \in [0.68,0.76]$, whereas strict $w=8$ codes typically exceed $1.0$ and cannot be biplanar.
+  \item \textbf{Exact Bipartite Girth ($22/25$ Zero 4-Cycles, Including Girth~$8$):} Across all 25 codes, exact bipartite BFS certifies 21 codes with girth $(6,6)$, 1 code ($[[192,12,14]]$) with exact girth $(8,8)$ (also proved \texttt{GirthGe8} in Lean~4), 2 codes with girth $(4,4)$, and 1 code ($[[70,14,5]]$) with girth $(6,4)$. Eliminating 4-cycles (and 6-cycles on $[[192,12,14]]$) removes short trapping cycles that degrade belief-propagation decoding.
+  \item \textbf{Exact Euler Bipartite Biplanarity Slack:} For a bipartite Tanner graph $G=(V,E)$ with $|V| = n + m_X + m_Z$ and $|E| = 6(m_X + m_Z)$, a necessary condition for thickness-$2$ (biplanar) routing is $|E| \le 2(2|V|-4)$~\cite{Bravyi2024Nature}. As shown in Figure~\ref{fig:structure}(b), every one of our 25 strict $w=6$ codes sits strictly in the exact interval $|E|/[2(2|V|-4)] \in [0.672, 0.75843] < 1.0$ (specifically $0.67200$ on $[[140,28,6]]$ to $0.75843$ on $[[90,24,4]]$, and $[0.672, 0.75610]$ across the 23 connected codes), whereas strict $w=8$ codes exceed $1.0$ and cannot be biplanar.
 \end{enumerate}
 
 \begin{remark}[Explicit Hardware Caveat]
 \label{rem:caveat}
-Strict check weight $w=6$, girth~$6$, and Euler biplanarity edge slack are \emph{necessary or favorable algebraic and graph-theoretic prerequisites}, \textbf{not} a complete proof of physical hardware performance or circuit-level fault tolerance. In particular, Euler's edge bound is necessary rather than sufficient for thickness-$2$ planar decomposition (which requires an explicit two-layer crossing-free embedding), and physical logical error rates depend critically on syndrome-extraction CNOT schedules, hook-error propagation, physical qubit crosstalk and noise models, and the choice of decoder (such as BP+OSD or localized statistics decoding). Full circuit-level Monte Carlo threshold simulations and explicit hardware routing layouts for our new Pair-Partition and non-abelian $\mathrm{LP}_{2\times 2}$ records remain important directions for future work.
+Strict check weight $w=6$, high Tanner girth ($6$ or $8$), and Euler biplanarity edge slack are \emph{necessary or favorable algebraic and graph-theoretic prerequisites}, \textbf{not} a proof of physical hardware performance or circuit-level fault tolerance. Euler's edge bound is necessary rather than sufficient for thickness-$2$ planar decomposition (which requires an explicit two-layer crossing-free embedding), and physical logical error rates depend critically on syndrome-extraction CNOT schedules, hook-error propagation, physical noise models, and decoder implementation (such as BP+OSD or localized statistics decoding). Full circuit-level Monte Carlo threshold simulations and explicit hardware layouts remain important directions for future work.
 \end{remark}
 
 \section{Conclusion and Reproducibility}
 \label{sec:conclusion}
 
-We have established 17 strictly new exact-proved $w=6$ CSS qLDPC world records, delivered the first exact minimum-distance proofs for 7 landmark $w=6$ frontier codes (including three new $(3,6)$-regular $\mathrm{LP}_{2\times 2}$ lifts) plus IBM's Gross code, and formally verified the underlying mathematical theory and code catalogue in pure-kernel Lean~4.37.0 alongside three genuinely decoupled exact verifiers in C99, Julia, and Python.
+We have constructed and exact-certified 15 single-component connected strict $w=6$ CSS frontier codes non-dominated against the live December 17, 2026 \texttt{unitaryfoundation/qldpc-challenge} database and its full direct-sum closure, retained 2 decomposable 2BGA exact-distance Lean~4 benchmarks, independently re-certified 7 landmark $w=6$ parameter triples (including our novel girth-8 non-abelian $\mathrm{LP}_{2\times 2}$ lift of $[[192,12,14]]$) plus IBM's Gross code, and formally verified the underlying mathematical theory and code catalogue in pure-kernel Lean~4.37.0 (194 audited theorems) alongside three hardened, decoupled zero-float verifiers in C99, Julia, and Python.
 
-Table~\ref{tab:witnesses} records explicit minimum-weight nontrivial $X$- and $Z$-logical operator supports together with deterministic Connected-DFS proof-tree node counts for eight flagship codes across all three algebraic families; the complete set of all 25 codes (matrices, symplectic bases, witnesses, orbits, and SHA-256 manifests) is archived in synchronized JSON, MacKay Alist, and Lean~4 formats. All four verification chains can be independently reproduced from scratch via:
+Table~\ref{tab:witnesses} records explicit minimum-weight nontrivial $X$- and $Z$-logical operator supports together with deterministic Connected-DFS proof-tree node counts for eight flagship codes across all three algebraic families; the complete set of all 25 codes is archived in synchronized JSON, MacKay Alist, and Lean~4 formats. All four verification chains and both negative tamper suites can be independently reproduced via:
 {\small\raggedright
 \begin{itemize}
-  \item \textbf{Lean~4.37.0:} \texttt{lake build \&\& lake env lean QLDPC/Audit.lean}.
-  \item \textbf{Strict C99 + Tamper Tests:} \texttt{gcc -std=c99 -O2 -Wall -Wextra -Werror c99/\allowbreak verify\_\allowbreak qldpc\_\allowbreak alist.c -o verify\_alist}, then \texttt{./verify\_alist {-}{-}all alist} and \texttt{python3 python/\allowbreak test\_\allowbreak c99\_\allowbreak negative.py ./verify\_alist alist}.
-  \item \textbf{Pure-Stdlib Julia:} \texttt{julia julia/\allowbreak verify\_\allowbreak qldpc\_\allowbreak lean.jl}.
-  \item \textbf{Python~3 Sync \& Paper Audit:} \texttt{python3 python/\allowbreak verify\_\allowbreak qldpc\_\allowbreak json.py {-}{-}check-paper paper/\allowbreak Hardware\_\allowbreak QLDPC\_\allowbreak W6\_\allowbreak Lean4.tex}.
+  \item \textbf{Lean~4.37.0 (194 theorems):} \texttt{lake build \&\& lake env lean QLDPC/Audit.lean}.
+  \item \textbf{Strict C99 + 8 Tamper Tests:} \texttt{gcc -std=c99 -O2 -Wall -Wextra -Werror c99/\allowbreak verify\_\allowbreak qldpc\_\allowbreak alist.c -o /tmp/verify\_alist}, then \texttt{/tmp/verify\_alist {-}{-}all alist} and \texttt{python3 python/\allowbreak test\_\allowbreak c99\_\allowbreak negative.py /tmp/verify\_alist alist}.
+  \item \textbf{Pure-Stdlib Julia:} \texttt{julia {-}{-}startup-file=no julia/\allowbreak verify\_\allowbreak qldpc\_\allowbreak lean.jl}.
+  \item \textbf{Python~3 Sync, Paper Audit \& 6 Tamper Tests:} \texttt{python3 python/\allowbreak verify\_\allowbreak qldpc\_\allowbreak json.py {-}{-}check-paper paper/\allowbreak Hardware\_\allowbreak QLDPC\_\allowbreak W6\_\allowbreak Lean4.tex \&\& python3 python/\allowbreak test\_\allowbreak python\_\allowbreak negative.py}.
 \end{itemize}}
 
 \begin{table}[t]
@@ -397,10 +417,15 @@ A.~Rajpurohit, V.~Lalitha, and S.~S.~Garani,
 \emph{Structured quasi-cyclic CSS qLDPC codes with bounded check weight},
 \texttt{arXiv:2610.12782} (2026).
 
+\bibitem{Tropidist2026}
+Tropidist Collaboration,
+\emph{Exact minimum distance of binary linear and quantum CSS codes via cut-rank and weight-truncated dynamic programming},
+\texttt{arXiv:2611.08247} (2026).
+
 \bibitem{QLDPCChallenge2026}
 Unitary Foundation,
 \emph{qLDPC Challenge: Open Benchmark Database of Quantum LDPC Codes},
-\url{https://github.com/unitaryfoundation/qldpc-challenge} (snapshot Dec.\ 17, 2026; 5,906 codes).
+\url{https://github.com/unitaryfoundation/qldpc-challenge} (snapshot Dec.\ 17, 2026, commit \texttt{ddfbca85fb8b}; 5,925 codes, 5,857 certificates).
 
 \end{thebibliography}
 

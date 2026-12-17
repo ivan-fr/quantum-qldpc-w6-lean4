@@ -2,7 +2,7 @@
   QLDPC.Records.Code_20_210_10_16
   Code #20: [[210, 10, 16]] (d_X = 16, d_Z = 16, strict w = 6)
   Family: 2BGA over C105 ()
-  Category: first_exact_certified_landmark | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: landmark_recertified | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

@@ -5,7 +5,7 @@
     {
       "id": "01_pp_210_30_10",
       "index": 1,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_15",
       "n": 210,
@@ -22,12 +22,14 @@
       "verified_orbits": 14,
       "json_file": "01_pp_210_30_10.json",
       "alist_hx": "01_pp_210_30_10_hx.alist",
-      "alist_hz": "01_pp_210_30_10_hz.alist"
+      "alist_hz": "01_pp_210_30_10_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.69588
     },
     {
       "id": "02_pp_154_22_9",
       "index": 2,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_11",
       "n": 154,
@@ -44,12 +46,14 @@
       "verified_orbits": 14,
       "json_file": "02_pp_154_22_9.json",
       "alist_hx": "02_pp_154_22_9_hx.alist",
-      "alist_hz": "02_pp_154_22_9_hz.alist"
+      "alist_hz": "02_pp_154_22_9_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.69718
     },
     {
       "id": "03_pp_182_26_9",
       "index": 3,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_13",
       "n": 182,
@@ -66,12 +70,14 @@
       "verified_orbits": 14,
       "json_file": "03_pp_182_26_9.json",
       "alist_hx": "03_pp_182_26_9_hx.alist",
-      "alist_hz": "03_pp_182_26_9_hz.alist"
+      "alist_hz": "03_pp_182_26_9_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.69643
     },
     {
       "id": "04_pp_168_24_9",
       "index": 4,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_12",
       "n": 168,
@@ -88,12 +94,14 @@
       "verified_orbits": 14,
       "json_file": "04_pp_168_24_9.json",
       "alist_hx": "04_pp_168_24_9_hx.alist",
-      "alist_hz": "04_pp_168_24_9_hz.alist"
+      "alist_hz": "04_pp_168_24_9_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.69677
     },
     {
       "id": "05_pp_180_31_8",
       "index": 5,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_15",
       "n": 180,
@@ -110,12 +118,14 @@
       "verified_orbits": 12,
       "json_file": "05_pp_180_31_8.json",
       "alist_hx": "05_pp_180_31_8_hx.alist",
-      "alist_hz": "05_pp_180_31_8_hz.alist"
+      "alist_hz": "05_pp_180_31_8_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.68598
     },
     {
       "id": "06_pp_204_35_8",
       "index": 6,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_17",
       "n": 204,
@@ -132,12 +142,14 @@
       "verified_orbits": 12,
       "json_file": "06_pp_204_35_8.json",
       "alist_hx": "06_pp_204_35_8_hx.alist",
-      "alist_hz": "06_pp_204_35_8_hz.alist"
+      "alist_hz": "06_pp_204_35_8_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.68548
     },
     {
       "id": "07_pp_216_37_8",
       "index": 7,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_18",
       "n": 216,
@@ -154,12 +166,14 @@
       "verified_orbits": 12,
       "json_file": "07_pp_216_37_8.json",
       "alist_hx": "07_pp_216_37_8_hx.alist",
-      "alist_hz": "07_pp_216_37_8_hz.alist"
+      "alist_hz": "07_pp_216_37_8_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.68528
     },
     {
       "id": "08_pp_112_16_8",
       "index": 8,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_8",
       "n": 112,
@@ -176,12 +190,14 @@
       "verified_orbits": 14,
       "json_file": "08_pp_112_16_8.json",
       "alist_hx": "08_pp_112_16_8_hx.alist",
-      "alist_hz": "08_pp_112_16_8_hz.alist"
+      "alist_hz": "08_pp_112_16_8_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.69903
     },
     {
       "id": "09_pp_130_26_6",
       "index": 9,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_13",
       "n": 130,
@@ -198,12 +214,14 @@
       "verified_orbits": 10,
       "json_file": "09_pp_130_26_6.json",
       "alist_hx": "09_pp_130_26_6_hx.alist",
-      "alist_hz": "09_pp_130_26_6_hz.alist"
+      "alist_hz": "09_pp_130_26_6_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.67241
     },
     {
       "id": "10_pp_110_22_6",
       "index": 10,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_11",
       "n": 110,
@@ -220,12 +238,14 @@
       "verified_orbits": 10,
       "json_file": "10_pp_110_22_6.json",
       "alist_hx": "10_pp_110_22_6_hx.alist",
-      "alist_hz": "10_pp_110_22_6_hz.alist"
+      "alist_hz": "10_pp_110_22_6_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.67347
     },
     {
       "id": "11_pp_140_28_6",
       "index": 11,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_14",
       "n": 140,
@@ -242,12 +262,14 @@
       "verified_orbits": 10,
       "json_file": "11_pp_140_28_6.json",
       "alist_hx": "11_pp_140_28_6_hx.alist",
-      "alist_hz": "11_pp_140_28_6_hz.alist"
+      "alist_hz": "11_pp_140_28_6_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.672
     },
     {
       "id": "12_pp_80_16_6",
       "index": 12,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_8",
       "n": 80,
@@ -264,12 +286,14 @@
       "verified_orbits": 10,
       "json_file": "12_pp_80_16_6.json",
       "alist_hx": "12_pp_80_16_6_hx.alist",
-      "alist_hz": "12_pp_80_16_6_hz.alist"
+      "alist_hz": "12_pp_80_16_6_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.67606
     },
     {
       "id": "13_pp_84_12_7",
       "index": 13,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_6",
       "n": 84,
@@ -286,12 +310,14 @@
       "verified_orbits": 14,
       "json_file": "13_pp_84_12_7.json",
       "alist_hx": "13_pp_84_12_7_hx.alist",
-      "alist_hz": "13_pp_84_12_7_hz.alist"
+      "alist_hz": "13_pp_84_12_7_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.7013
     },
     {
       "id": "14_pp_98_14_7",
       "index": 14,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_7",
       "n": 98,
@@ -308,12 +334,14 @@
       "verified_orbits": 14,
       "json_file": "14_pp_98_14_7.json",
       "alist_hx": "14_pp_98_14_7_hx.alist",
-      "alist_hz": "14_pp_98_14_7_hz.alist"
+      "alist_hz": "14_pp_98_14_7_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.7
     },
     {
       "id": "15_pp_70_14_5",
       "index": 15,
-      "category": "new_w6_record",
+      "category": "connected_frontier_code",
       "family": "PairPart",
       "group_name": "Z_7",
       "n": 70,
@@ -330,12 +358,14 @@
       "verified_orbits": 10,
       "json_file": "15_pp_70_14_5.json",
       "alist_hx": "15_pp_70_14_5_hx.alist",
-      "alist_hz": "15_pp_70_14_5_hz.alist"
+      "alist_hz": "15_pp_70_14_5_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.67742
     },
     {
       "id": "16_bga_90_24_4",
       "index": 16,
-      "category": "new_w6_record",
+      "category": "decomposable_benchmark",
       "family": "2BGA",
       "group_name": "C45",
       "n": 90,
@@ -352,12 +382,14 @@
       "verified_orbits": 2,
       "json_file": "16_bga_90_24_4.json",
       "alist_hx": "16_bga_90_24_4_hx.alist",
-      "alist_hz": "16_bga_90_24_4_hz.alist"
+      "alist_hz": "16_bga_90_24_4_hz.alist",
+      "num_components": 3,
+      "euler_biplanar_ratio": 0.75843
     },
     {
       "id": "17_bga_150_40_4",
       "index": 17,
-      "category": "new_w6_record",
+      "category": "decomposable_benchmark",
       "family": "2BGA",
       "group_name": "C75",
       "n": 150,
@@ -374,12 +406,14 @@
       "verified_orbits": 2,
       "json_file": "17_bga_150_40_4.json",
       "alist_hx": "17_bga_150_40_4_hx.alist",
-      "alist_hz": "17_bga_150_40_4_hz.alist"
+      "alist_hz": "17_bga_150_40_4_hz.alist",
+      "num_components": 5,
+      "euler_biplanar_ratio": 0.75503
     },
     {
       "id": "18_pp_196_28_10",
       "index": 18,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "PairPart",
       "group_name": "Z_14",
       "n": 196,
@@ -396,12 +430,14 @@
       "verified_orbits": 14,
       "json_file": "18_pp_196_28_10.json",
       "alist_hx": "18_pp_196_28_10_hx.alist",
-      "alist_hz": "18_pp_196_28_10_hz.alist"
+      "alist_hz": "18_pp_196_28_10_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.69613
     },
     {
       "id": "19_lp22_192_12_14",
       "index": 19,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "LP_2x2",
       "group_name": "Z4x_a3_Z12",
       "n": 192,
@@ -411,19 +447,21 @@
       "d": 14,
       "w": 6,
       "kd2_over_n": 12.25,
-      "girth_X": 6,
-      "girth_Z": 6,
+      "girth_X": 8,
+      "girth_Z": 8,
       "c4_X": 0,
       "c4_Z": 0,
       "verified_orbits": 32,
       "json_file": "19_lp22_192_12_14.json",
       "alist_hx": "19_lp22_192_12_14_hx.alist",
-      "alist_hz": "19_lp22_192_12_14_hz.alist"
+      "alist_hz": "19_lp22_192_12_14_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.75393
     },
     {
       "id": "20_bga_210_10_16",
       "index": 20,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "2BGA",
       "group_name": "C105",
       "n": 210,
@@ -440,12 +478,14 @@
       "verified_orbits": 2,
       "json_file": "20_bga_210_10_16.json",
       "alist_hx": "20_bga_210_10_16_hx.alist",
-      "alist_hz": "20_bga_210_10_16_hz.alist"
+      "alist_hz": "20_bga_210_10_16_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.75359
     },
     {
       "id": "21_lp22_192_16_12",
       "index": 21,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "LP_2x2",
       "group_name": "C4xC12",
       "n": 192,
@@ -462,12 +502,14 @@
       "verified_orbits": 4,
       "json_file": "21_lp22_192_16_12.json",
       "alist_hx": "21_lp22_192_16_12_hx.alist",
-      "alist_hz": "21_lp22_192_16_12_hz.alist"
+      "alist_hz": "21_lp22_192_16_12_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.75393
     },
     {
       "id": "22_lp22_168_10_14",
       "index": 22,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "LP_2x2",
       "group_name": "Z21x_a8_Z2",
       "n": 168,
@@ -484,12 +526,14 @@
       "verified_orbits": 168,
       "json_file": "22_lp22_168_10_14.json",
       "alist_hx": "22_lp22_168_10_14_hx.alist",
-      "alist_hz": "22_lp22_168_10_14_hz.alist"
+      "alist_hz": "22_lp22_168_10_14_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.75449
     },
     {
       "id": "23_lp22_124_10_12",
       "index": 23,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "LP_2x2",
       "group_name": "C31",
       "n": 124,
@@ -506,12 +550,14 @@
       "verified_orbits": 4,
       "json_file": "23_lp22_124_10_12.json",
       "alist_hx": "23_lp22_124_10_12_hx.alist",
-      "alist_hz": "23_lp22_124_10_12_hz.alist"
+      "alist_hz": "23_lp22_124_10_12_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.7561
     },
     {
       "id": "24_bga_180_8_16",
       "index": 24,
-      "category": "first_exact_certified_landmark",
+      "category": "landmark_recertified",
       "family": "2BGA",
       "group_name": "C3xC30",
       "n": 180,
@@ -528,7 +574,9 @@
       "verified_orbits": 2,
       "json_file": "24_bga_180_8_16.json",
       "alist_hx": "24_bga_180_8_16_hx.alist",
-      "alist_hz": "24_bga_180_8_16_hz.alist"
+      "alist_hz": "24_bga_180_8_16_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.75419
     },
     {
       "id": "25_bb_gross_144_12_12",
@@ -550,7 +598,18 @@
       "verified_orbits": 2,
       "json_file": "25_bb_gross_144_12_12.json",
       "alist_hx": "25_bb_gross_144_12_12_hx.alist",
-      "alist_hz": "25_bb_gross_144_12_12_hz.alist"
+      "alist_hz": "25_bb_gross_144_12_12_hz.alist",
+      "num_components": 1,
+      "euler_biplanar_ratio": 0.75524
     }
-  ]
+  ],
+  "version": "1.1.0",
+  "qldpc_challenge_snapshot_commit": "ddfbca85fb8ba206ad59cc753a0928f368fc5854",
+  "qldpc_challenge_snapshot_date": "2026-12-17",
+  "categories_summary": {
+    "connected_frontier_code": 15,
+    "decomposable_benchmark": 2,
+    "landmark_recertified": 7,
+    "reference_benchmark": 1
+  }
 }

@@ -2,7 +2,7 @@
   QLDPC.Records.Code_18_196_28_10
   Code #18: [[196, 28, 10]] (d_X = 10, d_Z = 10, strict w = 6)
   Family: PairPart over Z_14 ()
-  Category: first_exact_certified_landmark | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: landmark_recertified | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

@@ -455,6 +455,107 @@ static int count_c4(const SparseMat *mat) {
     return c4;
 }
 
+/* Exact bipartite shortest-cycle BFS girth on the Tanner graph (0..m-1 checks, m..m+n-1 qubits). */
+static int compute_bipartite_girth(const SparseMat *mat) {
+    int m = mat->m;
+    int n = mat->n;
+    int V = m + n;
+    int dist[MAX_M + MAX_N];
+    int parent[MAX_M + MAX_N];
+    int queue[MAX_M + MAX_N];
+    int best = 1000000;
+
+    for (int s = 0; s < m; s++) {
+        for (int v = 0; v < V; v++) {
+            dist[v] = -1;
+            parent[v] = -1;
+        }
+        int head = 0, tail = 0;
+        dist[s] = 0;
+        queue[tail++] = s;
+        while (head < tail) {
+            int u = queue[head++];
+            int du = dist[u];
+            if (2 * du >= best) continue;
+            if (u < m) {
+                /* Check node u -> adjacent qubit nodes m + q */
+                for (int t = 0; t < mat->row_deg[u]; t++) {
+                    int v = m + mat->row_supp[u][t];
+                    if (dist[v] == -1) {
+                        dist[v] = du + 1;
+                        parent[v] = u;
+                        queue[tail++] = v;
+                    } else if (parent[u] != v) {
+                        int cyc = du + dist[v] + 1;
+                        if (cyc < best) best = cyc;
+                    }
+                }
+            } else {
+                /* Qubit node u - m -> adjacent check nodes r */
+                int q = u - m;
+                for (int t = 0; t < mat->col_deg[q]; t++) {
+                    int v = mat->col_supp[q][t];
+                    if (dist[v] == -1) {
+                        dist[v] = du + 1;
+                        parent[v] = u;
+                        queue[tail++] = v;
+                    } else if (parent[u] != v) {
+                        int cyc = du + dist[v] + 1;
+                        if (cyc < best) best = cyc;
+                    }
+                }
+            }
+        }
+    }
+    return (best < 1000000) ? best : 0;
+}
+
+/* Exact connected components of the combined CSS Tanner graph (qubits + X-checks + Z-checks). */
+static int count_css_components(const SparseMat *hx, const SparseMat *hz) {
+    int n = hx->n;
+    int mx = hx->m;
+    int mz = hz->m;
+    int V = n + mx + mz;
+    int vis[MAX_N + MAX_M + MAX_M];
+    int queue[MAX_N + MAX_M + MAX_M];
+    memset(vis, 0, sizeof(int) * (size_t)V);
+
+    int comps = 0;
+    for (int s = 0; s < n; s++) {
+        if (vis[s]) continue;
+        comps++;
+        int head = 0, tail = 0;
+        vis[s] = 1;
+        queue[tail++] = s;
+        while (head < tail) {
+            int u = queue[head++];
+            if (u < n) {
+                for (int t = 0; t < hx->col_deg[u]; t++) {
+                    int v = n + hx->col_supp[u][t];
+                    if (!vis[v]) { vis[v] = 1; queue[tail++] = v; }
+                }
+                for (int t = 0; t < hz->col_deg[u]; t++) {
+                    int v = n + mx + hz->col_supp[u][t];
+                    if (!vis[v]) { vis[v] = 1; queue[tail++] = v; }
+                }
+            } else if (u < n + mx) {
+                int r = u - n;
+                for (int t = 0; t < hx->row_deg[r]; t++) {
+                    int v = hx->row_supp[r][t];
+                    if (!vis[v]) { vis[v] = 1; queue[tail++] = v; }
+                }
+            } else {
+                int r = u - (n + mx);
+                for (int t = 0; t < hz->row_deg[r]; t++) {
+                    int v = hz->row_supp[r][t];
+                    if (!vis[v]) { vis[v] = 1; queue[tail++] = v; }
+                }
+            }
+        }
+    }
+    return comps;
+}
+
 /* Raw-matrix permutation automorphism verifier (100% sound!) */
 static int verify_aut_perm(const SparseMat *hx, const SparseMat *hz, const int *perm) {
     int n = hx->n;
@@ -759,6 +860,7 @@ static int run_exact_distance_check(const SparseMat *checks, const Bit256 *dual_
 
 static int verify_single_code(const char *hx_path, const char *hz_path,
                               int exp_n, int exp_k, int exp_dx, int exp_dz, int exp_w,
+                              int exp_gx, int exp_gz, int exp_comps,
                               int mode_orbits) {
     SparseMat hx, hz;
     if (parse_alist(hx_path, &hx) != 0) return -1;
@@ -804,8 +906,21 @@ static int verify_single_code(const char *hx_path, const char *hz_path,
 
     int c4x = count_c4(&hx);
     int c4z = count_c4(&hz);
-    int gx = (c4x == 0) ? 6 : 4;
-    int gz = (c4z == 0) ? 6 : 4;
+    int gx = compute_bipartite_girth(&hx);
+    int gz = compute_bipartite_girth(&hz);
+    int comps = count_css_components(&hx, &hz);
+    if (exp_gx > 0 && gx != exp_gx) {
+        fprintf(stderr, "[FAIL] Exact BFS girth_X mismatch: got %d expected %d\n", gx, exp_gx);
+        return -1;
+    }
+    if (exp_gz > 0 && gz != exp_gz) {
+        fprintf(stderr, "[FAIL] Exact BFS girth_Z mismatch: got %d expected %d\n", gz, exp_gz);
+        return -1;
+    }
+    if (exp_comps > 0 && comps != exp_comps) {
+        fprintf(stderr, "[FAIL] CSS Tanner connected components mismatch: got %d expected %d\n", comps, exp_comps);
+        return -1;
+    }
 
     int orbit_reps[MAX_N];
     Bit256 orbit_masks[MAX_N];
@@ -828,9 +943,9 @@ static int verify_single_code(const char *hx_path, const char *hz_path,
     clock_t t1 = clock();
     long ms = (long)(((t1 - t0) * 1000L) / CLOCKS_PER_SEC);
 
-    printf("[PASS] [[%3d,%2d,%2d]] (dX=%2d, dZ=%2d) w=%d g=(%d,%d) c4=(%2d,%2d) mode=%s(%3d orbs) nodes=(%10llu,%10llu) time=%ld ms\n",
+    printf("[PASS] [[%3d,%2d,%2d]] (dX=%2d, dZ=%2d) w=%d g=(%d,%d) comps=%d c4=(%2d,%2d) mode=%s(%3d orbs) nodes=(%10llu,%10llu) time=%ld ms\n",
            hx.n, k, (exp_dx < exp_dz ? exp_dx : exp_dz), exp_dx, exp_dz, exp_w,
-           gx, gz, c4x, c4z,
+           gx, gz, comps, c4x, c4z,
            mode_orbits ? "verif-aut" : "zero-sym ",
            norb,
            (unsigned long long)nodes_x, (unsigned long long)nodes_z, ms);
@@ -841,38 +956,40 @@ static int verify_single_code(const char *hx_path, const char *hz_path,
 typedef struct {
     const char *slug;
     int n, k, dx, dz;
+    int gx, gz, comps;
     int use_verified_aut; /* 0 = zero-symmetry (all n qubits), 1 = self-verified raw automorphisms */
 } CodeEntry;
 
 static const CodeEntry ALL_25_CODES[] = {
-    /* 17 Strictly New Weight-6 World-Record CSS qLDPC Codes (ALL verified zero-symmetry!) */
-    {"01_pp_210_30_10",      210, 30, 10, 10, 0},
-    {"02_pp_154_22_9",       154, 22,  9,  9, 0},
-    {"03_pp_182_26_9",       182, 26,  9,  9, 0},
-    {"04_pp_168_24_9",       168, 24,  9,  9, 0},
-    {"05_pp_180_31_8",       180, 31,  8,  8, 0},
-    {"06_pp_204_35_8",       204, 35,  8,  8, 0},
-    {"07_pp_216_37_8",       216, 37,  8,  8, 0},
-    {"08_pp_112_16_8",       112, 16,  8,  8, 0},
-    {"09_pp_130_26_6",       130, 26,  6,  6, 0},
-    {"10_pp_110_22_6",       110, 22,  6,  6, 0},
-    {"11_pp_140_28_6",       140, 28,  6,  6, 0},
-    {"12_pp_80_16_6",         80, 16,  6,  6, 0},
-    {"13_pp_84_12_7",         84, 12,  7,  7, 0},
-    {"14_pp_98_14_7",         98, 14,  7,  7, 0},
-    {"15_pp_70_14_5",         70, 14,  5,  5, 0},
-    {"16_bga_90_24_4",        90, 24,  4,  4, 0},
-    {"17_bga_150_40_4",      150, 40,  4,  4, 0},
-    /* 7 First-Exact-Distance-Certified Landmark Weight-6 Codes */
-    {"18_pp_196_28_10",      196, 28, 10, 10, 0},
-    {"19_lp22_192_12_14",    192, 12, 14, 14, 1},
-    {"20_bga_210_10_16",     210, 10, 16, 16, 1},
-    {"21_lp22_192_16_12",    192, 16, 12, 12, 0},
-    {"22_lp22_168_10_14",    168, 10, 14, 14, 0},
-    {"23_lp22_124_10_12",    124, 10, 12, 12, 0},
-    {"24_bga_180_8_16",      180,  8, 16, 16, 1},
+    /* 15 Connected Strict Weight-6 Frontier CSS Codes (ALL verified zero-symmetry!) */
+    {"01_pp_210_30_10",      210, 30, 10, 10, 6, 6, 1, 0},
+    {"02_pp_154_22_9",       154, 22,  9,  9, 6, 6, 1, 0},
+    {"03_pp_182_26_9",       182, 26,  9,  9, 6, 6, 1, 0},
+    {"04_pp_168_24_9",       168, 24,  9,  9, 6, 6, 1, 0},
+    {"05_pp_180_31_8",       180, 31,  8,  8, 6, 6, 1, 0},
+    {"06_pp_204_35_8",       204, 35,  8,  8, 6, 6, 1, 0},
+    {"07_pp_216_37_8",       216, 37,  8,  8, 6, 6, 1, 0},
+    {"08_pp_112_16_8",       112, 16,  8,  8, 6, 6, 1, 0},
+    {"09_pp_130_26_6",       130, 26,  6,  6, 6, 6, 1, 0},
+    {"10_pp_110_22_6",       110, 22,  6,  6, 6, 6, 1, 0},
+    {"11_pp_140_28_6",       140, 28,  6,  6, 6, 6, 1, 0},
+    {"12_pp_80_16_6",         80, 16,  6,  6, 4, 4, 1, 0},
+    {"13_pp_84_12_7",         84, 12,  7,  7, 6, 6, 1, 0},
+    {"14_pp_98_14_7",         98, 14,  7,  7, 6, 6, 1, 0},
+    {"15_pp_70_14_5",         70, 14,  5,  5, 6, 4, 1, 0},
+    /* 2 Decomposable 2BGA Exact-Distance Lean 4 Benchmarks (3x and 5x [[30,8,4]]) */
+    {"16_bga_90_24_4",        90, 24,  4,  4, 6, 6, 3, 0},
+    {"17_bga_150_40_4",      150, 40,  4,  4, 6, 6, 5, 0},
+    /* 7 Re-Certified Landmark Weight-6 Parameter Triples (incl. 3 novel LP_2x2, girth-8 [[192,12,14]]) */
+    {"18_pp_196_28_10",      196, 28, 10, 10, 6, 6, 1, 0},
+    {"19_lp22_192_12_14",    192, 12, 14, 14, 8, 8, 1, 1},
+    {"20_bga_210_10_16",     210, 10, 16, 16, 6, 6, 1, 1},
+    {"21_lp22_192_16_12",    192, 16, 12, 12, 6, 6, 1, 0},
+    {"22_lp22_168_10_14",    168, 10, 14, 14, 4, 4, 1, 0},
+    {"23_lp22_124_10_12",    124, 10, 12, 12, 6, 6, 1, 0},
+    {"24_bga_180_8_16",      180,  8, 16, 16, 6, 6, 1, 1},
     /* 1 Canonical Benchmark: IBM Nature 2024 Gross Code */
-    {"25_bb_gross_144_12_12",144, 12, 12, 12, 0}
+    {"25_bb_gross_144_12_12",144, 12, 12, 12, 6, 6, 1, 0}
 };
 
 int main(int argc, char **argv) {
@@ -880,7 +997,7 @@ int main(int argc, char **argv) {
         const char *alist_dir = (argc >= 3) ? argv[2] : "alist";
         int force_orbits = (argc >= 4 && strcmp(argv[3], "--orbits") == 0);
         int count = (int)(sizeof(ALL_25_CODES) / sizeof(ALL_25_CODES[0]));
-        printf("=== Strict C99 Exact Alist CSS qLDPC Verifier (%d codes, w=6, zero-float) ===\n", count);
+        printf("=== Strict C99 Exact Alist CSS qLDPC Verifier v1.1.0 (%d codes, w=6, zero-float) ===\n", count);
         clock_t t_all0 = clock();
         for (int i = 0; i < count; i++) {
             char hx_path[512], hz_path[512];
@@ -889,7 +1006,9 @@ int main(int argc, char **argv) {
             int mode = force_orbits ? 1 : ALL_25_CODES[i].use_verified_aut;
             if (verify_single_code(hx_path, hz_path,
                                    ALL_25_CODES[i].n, ALL_25_CODES[i].k,
-                                   ALL_25_CODES[i].dx, ALL_25_CODES[i].dz, 6, mode) != 0) {
+                                   ALL_25_CODES[i].dx, ALL_25_CODES[i].dz, 6,
+                                   ALL_25_CODES[i].gx, ALL_25_CODES[i].gz, ALL_25_CODES[i].comps,
+                                   mode) != 0) {
                 fprintf(stderr, "[FATAL] Verification failed on %s\n", ALL_25_CODES[i].slug);
                 return 1;
             }
@@ -909,7 +1028,7 @@ int main(int argc, char **argv) {
         int dx = atoi(argv[6]);
         int dz = (argc >= 8) ? atoi(argv[7]) : dx;
         int mode = (argc >= 9 && strcmp(argv[8], "--orbits") == 0) ? 1 : 0;
-        return verify_single_code(hx_path, hz_path, n, k, dx, dz, 6, mode) == 0 ? 0 : 1;
+        return verify_single_code(hx_path, hz_path, n, k, dx, dz, 6, 0, 0, 0, mode) == 0 ? 0 : 1;
     }
 
     fprintf(stderr,

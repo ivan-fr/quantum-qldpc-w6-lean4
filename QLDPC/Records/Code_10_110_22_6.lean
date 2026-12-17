@@ -2,7 +2,7 @@
   QLDPC.Records.Code_10_110_22_6
   Code #10: [[110, 22, 6]] (d_X = 6, d_Z = 6, strict w = 6)
   Family: PairPart over Z_11 ()
-  Category: new_w6_record | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: connected_frontier_code | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

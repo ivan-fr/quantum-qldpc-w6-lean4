@@ -1,7 +1,7 @@
 {
   "id": "22_lp22_168_10_14",
   "index": 22,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "LP_2x2",
   "group_name": "Z21x_a8_Z2",
   "split": "3+3",
@@ -2737,5 +2737,8 @@
     96,
     108,
     165
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.75449,
+  "provenance_note": "Prior d_exact=true for [[168,10,14]] in unitaryfoundation/qldpc-challenge/certs/168-10-14.json (solver: QEDist 0.1 on CLP SmallGroup(252,21)). Our matrix is an explicit non-abelian LP_2x2 lift over Z_21 rtimes_8 Z_2."
 }

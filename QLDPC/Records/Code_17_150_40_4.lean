@@ -2,7 +2,7 @@
   QLDPC.Records.Code_17_150_40_4
   Code #17: [[150, 40, 4]] (d_X = 4, d_Z = 4, strict w = 6)
   Family: 2BGA over C75 ()
-  Category: new_w6_record | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: decomposable_benchmark | Girth: (6, 6) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore

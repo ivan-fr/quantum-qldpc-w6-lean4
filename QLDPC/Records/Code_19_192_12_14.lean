@@ -2,7 +2,7 @@
   QLDPC.Records.Code_19_192_12_14
   Code #19: [[192, 12, 14]] (d_X = 14, d_Z = 14, strict w = 6)
   Family: LP_2x2 over Z4x_a3_Z12 ()
-  Category: first_exact_certified_landmark | Girth: (6, 6) | 4-cycles: (0, 0)
+  Category: landmark_recertified | Girth: (8, 8) | 4-cycles: (0, 0)
 -/
 
 import QLDPC.CSSCore
@@ -122,5 +122,19 @@ theorem girth_Z_ge_6 :
     ∀ i j (hi : i < hz.length) (hj : j < hz.length), i < j →
       popcount n (hz[i] &&& hz[j]) ≤ 1 :=
   no4Cycles_of_sparse check_c4Z
+
+private theorem check_c6X : checkNo6CyclesSparse hxSupps = true := by decide
+
+/-- Pure-kernel proof that the X-check Tanner graph of `[[192, 12, 14]]` has girth `≥ 8`
+    (zero 4-cycles AND zero 6-cycles). -/
+theorem girth_X_ge_8 : GirthGe8 n hx :=
+  girthGe8_of_sparse check_c4X check_c6X
+
+private theorem check_c6Z : checkNo6CyclesSparse hzSupps = true := by decide
+
+/-- Pure-kernel proof that the Z-check Tanner graph of `[[192, 12, 14]]` has girth `≥ 8`
+    (zero 4-cycles AND zero 6-cycles). -/
+theorem girth_Z_ge_8 : GirthGe8 n hz :=
+  girthGe8_of_sparse check_c4Z check_c6Z
 
 end QLDPC.Records.Code_19_192_12_14

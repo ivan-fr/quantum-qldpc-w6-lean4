@@ -1,7 +1,7 @@
 {
   "id": "23_lp22_124_10_12",
   "index": 23,
-  "category": "first_exact_certified_landmark",
+  "category": "landmark_recertified",
   "family": "LP_2x2",
   "group_name": "C31",
   "split": "3+3",
@@ -1924,5 +1924,8 @@
     105,
     111,
     118
-  ]
+  ],
+  "num_components": 1,
+  "euler_biplanar_ratio": 0.7561,
+  "provenance_note": "Prior d_exact=true in unitaryfoundation/qldpc-challenge/certs/124-10-12.json (solver: QEDist 0.1 exhaustive search)."
 }

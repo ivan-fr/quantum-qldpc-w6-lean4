@@ -1959,4 +1959,218 @@ theorem nontrivial_of_checkWitnessSparse {n d : Nat}
   rw [dotSparse_eq_dotF2 hwd hwb, h0] at hdot_s
   exact Bool.noConfusion hdot_s
 
+/-! ### Tanner Girth ≥ 8 (Zero 4-Cycles AND Zero 6-Cycles) -/
+
+/-- A binary parity-check matrix `rows` (on `n` qubits) has Tanner girth `≥ 8` if:
+    1. Zero 4-cycles: every pair of distinct checks `i < j` shares at most 1 qubit.
+    2. Zero 6-cycles: no three pairwise-distinct checks `i, j, k` and three
+       pairwise-distinct qubits `q1, q2, q3 < n` form a 6-cycle
+       `i — q1 — j — q2 — k — q3 — i`. -/
+def GirthGe8 (n : Nat) (rows : List Nat) : Prop :=
+  (∀ i j (hi : i < rows.length) (hj : j < rows.length), i < j →
+    popcount n (rows[i] &&& rows[j]) ≤ 1) ∧
+  (∀ i j k (hi : i < rows.length) (hj : j < rows.length) (hk : k < rows.length),
+    i ≠ j → j ≠ k → i ≠ k →
+    ∀ q1 q2 q3 : Nat, q1 < n → q2 < n → q3 < n →
+      q1 ≠ q2 → q2 ≠ q3 → q1 ≠ q3 →
+      (rows[i] &&& rows[j]).testBit q1 = true →
+      (rows[j] &&& rows[k]).testBit q2 = true →
+      (rows[k] &&& rows[i]).testBit q3 = true →
+      False)
+
+theorem popcount_ge_two_of_two_bits {n v q1 q2 : Nat}
+    (hq1 : q1 < n) (hq2 : q2 < n) (hne : q1 ≠ q2)
+    (hb1 : Nat.testBit v q1 = true) (hb2 : Nat.testBit v q2 = true) :
+    2 ≤ popcount n v := by
+  have hdisj : ∀ i, i < n →
+      (Nat.testBit (1 <<< q1) i && Nat.testBit (1 <<< q2) i) = false := by
+    intro i _
+    rw [testBit_one_shiftLeft, testBit_one_shiftLeft]
+    by_cases h1 : i = q1
+    · subst h1
+      simp [hne]
+    · simp [h1]
+  have hu_pop : popcount n ((1 <<< q1) ^^^ (1 <<< q2)) = 2 := by
+    rw [popcount_add_disjoint hdisj, popcount_single hq1, popcount_single hq2]
+  have hsub : ∀ i, i < n →
+      Nat.testBit ((1 <<< q1) ^^^ (1 <<< q2)) i = true → Nat.testBit v i = true := by
+    intro i _ hu
+    rw [Nat.testBit_xor, testBit_one_shiftLeft, testBit_one_shiftLeft] at hu
+    by_cases h1 : i = q1
+    · subst h1; exact hb1
+    · by_cases h2 : i = q2
+      · subst h2; exact hb2
+      · simp [h1, h2] at hu
+  have hle := popcount_le_of_submask hsub
+  omega
+
+/-- Fast primitive-bitmask checker excluding 6-cycles when combined with `no4Cycles`:
+    for every ordered triple `i < j < k` with `a = rows[i] &&& rows[j] ≠ 0`,
+    either `rows[j] &&& rows[k] = 0`, or `rows[i] &&& rows[k] = 0`, or
+    `rows[i] &&& rows[j] = rows[j] &&& rows[k]` (a 3-star at a single qubit). -/
+def checkNo6CyclesTriple (m1 m2 a : Nat) : List Nat → Bool
+  | [] => true
+  | m3 :: ms =>
+    let b := m2 &&& m3
+    let c := m1 &&& m3
+    (b == 0 || c == 0 || a == b) && checkNo6CyclesTriple m1 m2 a ms
+
+def checkNo6CyclesPairs (m1 : Nat) : List Nat → Bool
+  | [] => true
+  | m2 :: ms =>
+    let a := m1 &&& m2
+    (if a == 0 then true else checkNo6CyclesTriple m1 m2 a ms) &&
+    checkNo6CyclesPairs m1 ms
+
+def checkNo6CyclesRows : List Nat → Bool
+  | [] => true
+  | m1 :: ms => checkNo6CyclesPairs m1 ms && checkNo6CyclesRows ms
+
+def checkNo6CyclesSparse (supps : List (List Nat)) : Bool :=
+  checkNo6CyclesRows (supps.map bitMask)
+
+private theorem checkNo6CyclesTriple_sound {m1 m2 : Nat} {ms : List Nat}
+    (h : checkNo6CyclesTriple m1 m2 (m1 &&& m2) ms = true) :
+    ∀ k (hk : k < ms.length),
+      (m2 &&& ms[k]) = 0 ∨ (m1 &&& ms[k]) = 0 ∨ (m1 &&& m2) = (m2 &&& ms[k]) := by
+  induction ms with
+  | nil => intro k hk; simp at hk
+  | cons m3 rest ih =>
+    simp only [checkNo6CyclesTriple, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at h
+    intro k hk
+    cases k with
+    | zero =>
+      simp only [List.getElem_cons_zero]
+      rcases h.1 with (hb | hc) | hab
+      · exact Or.inl hb
+      · exact Or.inr (Or.inl hc)
+      · exact Or.inr (Or.inr hab)
+    | succ k' =>
+      simp only [List.getElem_cons_succ]
+      exact ih h.2 k' (by simpa using hk)
+
+private theorem checkNo6CyclesPairs_sound {m1 : Nat} {ms : List Nat}
+    (h : checkNo6CyclesPairs m1 ms = true) :
+    ∀ j k (hj : j < ms.length) (hk : k < ms.length), j < k →
+      (m1 &&& ms[j]) = 0 ∨ (ms[j] &&& ms[k]) = 0 ∨ (m1 &&& ms[k]) = 0 ∨
+      (m1 &&& ms[j]) = (ms[j] &&& ms[k]) := by
+  induction ms with
+  | nil => intro j k hj; simp at hj
+  | cons m2 rest ih =>
+    simp only [checkNo6CyclesPairs, Bool.and_eq_true] at h
+    intro j k hj hk hjk
+    cases j with
+    | zero =>
+      cases k with
+      | zero => omega
+      | succ k' =>
+        simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+        by_cases ha : (m1 &&& m2) = 0
+        · exact Or.inl ha
+        · have hne : ((m1 &&& m2) == 0) = false := beq_false_of_ne ha
+          have htr : checkNo6CyclesTriple m1 m2 (m1 &&& m2) rest = true := by
+            simpa [hne] using h.1
+          rcases checkNo6CyclesTriple_sound htr k' (by simpa using hk) with hb | hc | hab
+          · exact Or.inr (Or.inl hb)
+          · exact Or.inr (Or.inr (Or.inl hc))
+          · exact Or.inr (Or.inr (Or.inr hab))
+    | succ j' =>
+      cases k with
+      | zero => omega
+      | succ k' =>
+        simp only [List.getElem_cons_succ]
+        exact ih h.2 j' k' (by simpa using hj) (by simpa using hk) (by omega)
+
+private theorem checkNo6CyclesRows_sound {rows : List Nat}
+    (h : checkNo6CyclesRows rows = true) :
+    ∀ i j k (hi : i < rows.length) (hj : j < rows.length) (hk : k < rows.length),
+      i < j → j < k →
+      (rows[i] &&& rows[j]) = 0 ∨ (rows[j] &&& rows[k]) = 0 ∨
+      (rows[i] &&& rows[k]) = 0 ∨ (rows[i] &&& rows[j]) = (rows[j] &&& rows[k]) := by
+  induction rows with
+  | nil => intro i j k hi; simp at hi
+  | cons m1 rest ih =>
+    simp only [checkNo6CyclesRows, Bool.and_eq_true] at h
+    intro i j k hi hj hk hij hjk
+    cases i with
+    | zero =>
+      cases j with
+      | zero => omega
+      | succ j' =>
+        cases k with
+        | zero => omega
+        | succ k' =>
+          simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+          exact checkNo6CyclesPairs_sound h.1 j' k' (by simpa using hj) (by simpa using hk) (by omega)
+    | succ i' =>
+      cases j with
+      | zero => omega
+      | succ j' =>
+        cases k with
+        | zero => omega
+        | succ k' =>
+          simp only [List.getElem_cons_succ]
+          exact ih h.2 i' j' k' (by simpa using hi) (by simpa using hj) (by simpa using hk)
+            (by omega) (by omega)
+
+private theorem no6Cycle_ordered {n : Nat} {rows : List Nat}
+    (h4 : ∀ i j (hi : i < rows.length) (hj : j < rows.length), i < j →
+      popcount n (rows[i] &&& rows[j]) ≤ 1)
+    (h6 : checkNo6CyclesRows rows = true)
+    {i j k : Nat} (hi : i < rows.length) (hj : j < rows.length) (hk : k < rows.length)
+    (hij : i < j) (hjk : j < k)
+    {q1 q2 q3 : Nat} (hq1 : q1 < n) (hq2 : q2 < n)
+    (hne12 : q1 ≠ q2)
+    (h1 : (rows[i] &&& rows[j]).testBit q1 = true)
+    (h2 : (rows[j] &&& rows[k]).testBit q2 = true)
+    (h3 : (rows[i] &&& rows[k]).testBit q3 = true) : False := by
+  rcases checkNo6CyclesRows_sound h6 i j k hi hj hk hij hjk with ha | hb | hc | hab
+  · rw [ha, Nat.zero_testBit] at h1; exact Bool.noConfusion h1
+  · rw [hb, Nat.zero_testBit] at h2; exact Bool.noConfusion h2
+  · rw [hc, Nat.zero_testBit] at h3; exact Bool.noConfusion h3
+  · have h2' : (rows[i] &&& rows[j]).testBit q2 = true := by rw [hab]; exact h2
+    have hge2 := popcount_ge_two_of_two_bits hq1 hq2 hne12 h1 h2'
+    have hle1 := h4 i j hi hj hij
+    omega
+
+/-- **Pure-Kernel Tanner Girth ≥ 8 Theorem**:
+    Combines zero 4-cycles (`checkNo4CyclesSparse`) with zero 6-cycles (`checkNo6CyclesSparse`)
+    to prove `GirthGe8 n (supps.map bitMask)`. -/
+theorem girthGe8_of_sparse {n : Nat} {supps : List (List Nat)}
+    (h4s : checkNo4CyclesSparse n supps = true)
+    (h6s : checkNo6CyclesSparse supps = true) :
+    GirthGe8 n (supps.map bitMask) := by
+  have h4 := no4Cycles_of_sparse h4s
+  refine ⟨h4, ?_⟩
+  intro i j k hi hj hk hij hjk hik q1 q2 q3 hq1 hq2 hq3 h12 h23 h13 hb1 hb2 hb3
+  have comm : ∀ a b : Nat, a &&& b = b &&& a := Nat.and_comm
+  -- Case split on the 6 total orders of pairwise-distinct (i, j, k)
+  by_cases h_ij : i < j
+  · by_cases h_jk : j < k
+    · -- i < j < k
+      rw [comm] at hb3
+      exact no6Cycle_ordered h4 h6s hi hj hk h_ij h_jk hq1 hq2 h12 hb1 hb2 hb3
+    · by_cases h_ik : i < k
+      · -- i < k < j
+        have h_kj : k < j := by omega
+        rw [comm] at hb3 hb2
+        exact no6Cycle_ordered h4 h6s hi hk hj h_ik h_kj hq3 hq2 (Ne.symm h23) hb3 hb2 hb1
+      · -- k < i < j
+        have h_ki : k < i := by omega
+        exact no6Cycle_ordered h4 h6s hk hi hj h_ki h_ij hq3 hq1 (Ne.symm h13) hb3 hb1 (by rw [comm]; exact hb2)
+  · have h_ji : j < i := by omega
+    by_cases h_ik : i < k
+    · -- j < i < k
+      rw [comm] at hb1 hb3
+      exact no6Cycle_ordered h4 h6s hj hi hk h_ji h_ik hq1 hq3 h13 hb1 hb3 hb2
+    · by_cases h_jk : j < k
+      · -- j < k < i
+        have h_ki : k < i := by omega
+        rw [comm] at hb1
+        exact no6Cycle_ordered h4 h6s hj hk hi h_jk h_ki hq2 hq3 h23 hb2 hb3 hb1
+      · -- k < j < i
+        have h_kj : k < j := by omega
+        rw [comm] at hb1 hb2
+        exact no6Cycle_ordered h4 h6s hk hj hi h_kj h_ji hq2 hq1 (Ne.symm h12) hb2 hb1 hb3
+
 end QLDPC

@@ -164,6 +164,8 @@ import QLDPC.Main
 #print axioms QLDPC.Records.Code_19_192_12_14.witness_Z_upper_bound
 #print axioms QLDPC.Records.Code_19_192_12_14.girth_X_ge_6
 #print axioms QLDPC.Records.Code_19_192_12_14.girth_Z_ge_6
+#print axioms QLDPC.Records.Code_19_192_12_14.girth_X_ge_8
+#print axioms QLDPC.Records.Code_19_192_12_14.girth_Z_ge_8
 #print axioms QLDPC.Records.Code_20_210_10_16.css_orthogonal
 #print axioms QLDPC.Records.Code_20_210_10_16.uniform_weight_6
 #print axioms QLDPC.Records.Code_20_210_10_16.exact_dimension_iso
