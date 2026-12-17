@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
-Automated Negative Tamper Test Suite for the Hardened Python 3 Verifier (v1.1.0).
+Automated Negative Tamper Test Suite for the Hardened Python 3 Verifier (v1.2.0).
 
-Tests 6 adversarial mutations on temporary copies of the repository WITH
+Tests 8 adversarial mutations on temporary copies of the repository WITH
 recomputed SHA-256 manifests (so SHA-256 checks pass and the mathematical/
 structural/orbit/girth/paper invariants themselves MUST catch every tamper!):
   1. Artificial single orbit `orbit_reps = [0]` (valid SHA-256) -> MUST REJECT
   2. Fictitious `girth_X = 123` (valid SHA-256) -> MUST REJECT
   3. Invalid automorphism generator breaking row(H_X) invariance (valid SHA-256) -> MUST REJECT
   4. Wrong `num_components` / false connectedness claim (valid SHA-256) -> MUST REJECT
-  5. Wrong paper table entry in `--check-paper` -> MUST REJECT
+  5. Wrong paper girth table entry in `--check-paper` -> MUST REJECT
   6. Broken CSS orthogonality synchronized across JSON + Alist + Lean (valid SHA-256) -> MUST REJECT
+  7. Mutated direct-sum gain `+2` -> `+99` on `[[210,30,10]]` in `--check-paper` -> MUST REJECT
+  8. Mutated `kd^2/n` `14.29` -> `99.99` on `[[210,30,10]]` in `--check-paper` -> MUST REJECT
 """
 
 import hashlib
@@ -84,7 +86,7 @@ def main():
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     verifier = os.path.join(repo, "python", "verify_qldpc_json.py")
 
-    print("=== Python Verifier Negative Tamper Test Suite (6 adversarial mutations + 1 control) ===")
+    print("=== Python Verifier Negative Tamper Test Suite (8 adversarial mutations + 1 control) ===")
 
     # Control: untampered repo MUST pass (without --check-paper first? run with --check-paper if tex synced)
     rc_ctrl, out_ctrl = run_verifier(verifier, repo, check_paper=True)
@@ -108,7 +110,7 @@ def main():
                 sys.exit(1)
             err_lines = [l for l in out.splitlines() if "AssertionError" in l or "Error" in l or "FAIL" in l]
             summary = err_lines[-1] if err_lines else out.splitlines()[-1]
-            print(f"[PASS] Case {idx}/6 rejected (rc={rc}): {label} -> {summary}")
+            print(f"[PASS] Case {idx}/8 rejected (rc={rc}): {label} -> {summary}")
 
     # Case 1: Artificial single orbit (orbit_reps = [0], orbits = [list(range(n))], verified_orbits = 1)
     def mut_single_orbit(dst):
@@ -207,7 +209,29 @@ def main():
 
     run_case(6, "Broken CSS orthogonality (H_X * H_Z^T != 0, 3-way synced, valid SHA-256)", mut_bad_orth)
 
-    print("=== ALL 6/6 PYTHON NEGATIVE TAMPER TESTS PASSED (100% REJECTION) ===")
+    # Case 7: Mutate direct-sum gain +2 -> +99 on [[210,30,10]] in paper table
+    def mut_bad_paper_gain(dst):
+        tp = os.path.join(dst, "paper", "Hardware_QLDPC_W6_Lean4.tex")
+        txt = open(tp).read()
+        old = "$+2$ log.\\ vs.\\ $[[196,28,10]]$"
+        new = "$+99$ log.\\ vs.\\ $[[196,28,10]]$"
+        assert old in txt, "Expected [[210,30,10]] +2 gain string not found in paper"
+        open(tp, "w").write(txt.replace(old, new, 1))
+
+    run_case(7, "Mutated paper gain (+2 -> +99 on [[210,30,10]]) in --check-paper", mut_bad_paper_gain, check_paper=True)
+
+    # Case 8: Mutate kd^2/n 14.29 -> 99.99 on [[210,30,10]] in paper table (even while 14.29 remains on [[196,28,10]]!)
+    def mut_bad_paper_kd2(dst):
+        tp = os.path.join(dst, "paper", "Hardware_QLDPC_W6_Lean4.tex")
+        txt = open(tp).read()
+        old = "1 & $[[210,30,10]]$ & 14.29 &"
+        new = "1 & $[[210,30,10]]$ & 99.99 &"
+        assert old in txt, "Expected [[210,30,10]] 14.29 row prefix not found in paper"
+        open(tp, "w").write(txt.replace(old, new, 1))
+
+    run_case(8, "Mutated paper kd^2/n (14.29 -> 99.99 on [[210,30,10]]) in --check-paper", mut_bad_paper_kd2, check_paper=True)
+
+    print("=== ALL 8/8 PYTHON NEGATIVE TAMPER TESTS PASSED (100% REJECTION) ===")
 
 
 if __name__ == "__main__":

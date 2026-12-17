@@ -1,4 +1,4 @@
-name: CI — 4-Way Exact Verification & Paper Build (v1.1.0)
+name: CI — 4-Way Exact Verification & Paper Build (v1.2.0)
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Verify SHA-256 manifests, 3-way sync, BFS girth, orbit transitivity, exact DFS (18 codes) & LaTeX sync
         run: python3 python/verify_qldpc_json.py --check-paper paper/Hardware_QLDPC_W6_Lean4.tex
-      - name: Run 6-case Python negative tamper test suite (recomputed SHA-256)
+      - name: Run 8-case Python negative tamper test suite (recomputed SHA-256 & row-by-row paper checks)
         run: python3 python/test_python_negative.py
 
   c99:
@@ -118,7 +118,7 @@ jobs:
               txt,
               flags=re.MULTILINE | re.DOTALL,
           )
-          assert len(entries) >= 194, f"Expected >= 194 audited theorems, found {len(entries)}"
+          assert len(entries) >= 196, f"Expected >= 196 audited theorems, found {len(entries)}"
           bad = []
           for name, ax_str in entries:
               axs = {a.strip() for a in ax_str.split(",") if a.strip()}

@@ -2173,4 +2173,108 @@ theorem girthGe8_of_sparse {n : Nat} {supps : List (List Nat)}
         rw [comm] at hb1 hb2
         exact no6Cycle_ordered h4 h6s hk hj hi h_kj h_ji hq2 hq1 (Ne.symm h12) hb2 hb1 hb3
 
+/-! ### Exact Tanner Girth = 8 (`GirthGe8` + Explicit 8-Cycle Witness) -/
+
+/-- Explicit witness of an 8-cycle `r0 — q0 — r1 — q1 — r2 — q2 — r3 — q3 — r0`
+    in a bipartite check-qubit Tanner graph. -/
+structure Cycle8Witness where
+  r0 : Nat
+  r1 : Nat
+  r2 : Nat
+  r3 : Nat
+  q0 : Nat
+  q1 : Nat
+  q2 : Nat
+  q3 : Nat
+
+/-- Predicate asserting that `w` is a genuine simple 8-cycle in the sparse check-support
+    matrix `supps` on `n` qubits: 4 pairwise-distinct valid check indices, 4 pairwise-distinct
+    valid qubit indices `< n`, and all 8 alternating bipartite incidences. -/
+def IsCycle8Sparse (n : Nat) (supps : List (List Nat)) (w : Cycle8Witness) : Prop :=
+  ∃ (h0 : w.r0 < supps.length) (h1 : w.r1 < supps.length)
+    (h2 : w.r2 < supps.length) (h3 : w.r3 < supps.length),
+    w.r0 ≠ w.r1 ∧ w.r0 ≠ w.r2 ∧ w.r0 ≠ w.r3 ∧
+    w.r1 ≠ w.r2 ∧ w.r1 ≠ w.r3 ∧ w.r2 ≠ w.r3 ∧
+    w.q0 < n ∧ w.q1 < n ∧ w.q2 < n ∧ w.q3 < n ∧
+    w.q0 ≠ w.q1 ∧ w.q0 ≠ w.q2 ∧ w.q0 ≠ w.q3 ∧
+    w.q1 ≠ w.q2 ∧ w.q1 ≠ w.q3 ∧ w.q2 ≠ w.q3 ∧
+    w.q0 ∈ supps[w.r0] ∧ w.q0 ∈ supps[w.r1] ∧
+    w.q1 ∈ supps[w.r1] ∧ w.q1 ∈ supps[w.r2] ∧
+    w.q2 ∈ supps[w.r2] ∧ w.q2 ∈ supps[w.r3] ∧
+    w.q3 ∈ supps[w.r3] ∧ w.q3 ∈ supps[w.r0]
+
+/-- Exact Tanner girth equality `g = 8`: zero 4-cycles, zero 6-cycles (`GirthGe8`),
+    AND an explicit simple 8-cycle witness (`IsCycle8Sparse`). -/
+def GirthEq8 (n : Nat) (supps : List (List Nat)) : Prop :=
+  GirthGe8 n (supps.map bitMask) ∧ ∃ w : Cycle8Witness, IsCycle8Sparse n supps w
+
+/-- Pure-kernel Boolean membership test in a `List Nat`. -/
+def memNatList (q : Nat) : List Nat → Bool
+  | [] => false
+  | x :: xs => (x == q) || memNatList q xs
+
+private theorem mem_of_memNatList {q : Nat} {xs : List Nat} (h : memNatList q xs = true) :
+    q ∈ xs := by
+  induction xs with
+  | nil => simp [memNatList] at h
+  | cons x rest ih =>
+    simp only [memNatList, Bool.or_eq_true, beq_iff_eq] at h
+    rcases h with rfl | hr
+    · exact List.mem_cons_self ..
+    · exact List.mem_cons_of_mem _ (ih hr)
+
+/-- Decidable pure-kernel checker for an explicit 8-cycle witness on sparse supports. -/
+def checkCycle8Sparse (n : Nat) (supps : List (List Nat)) (w : Cycle8Witness) : Bool :=
+  let len := supps.length
+  decide (w.r0 < len) && decide (w.r1 < len) && decide (w.r2 < len) && decide (w.r3 < len) &&
+  decide (w.r0 ≠ w.r1) && decide (w.r0 ≠ w.r2) && decide (w.r0 ≠ w.r3) &&
+  decide (w.r1 ≠ w.r2) && decide (w.r1 ≠ w.r3) && decide (w.r2 ≠ w.r3) &&
+  decide (w.q0 < n) && decide (w.q1 < n) && decide (w.q2 < n) && decide (w.q3 < n) &&
+  decide (w.q0 ≠ w.q1) && decide (w.q0 ≠ w.q2) && decide (w.q0 ≠ w.q3) &&
+  decide (w.q1 ≠ w.q2) && decide (w.q1 ≠ w.q3) && decide (w.q2 ≠ w.q3) &&
+  memNatList w.q0 (supps.getD w.r0 []) && memNatList w.q0 (supps.getD w.r1 []) &&
+  memNatList w.q1 (supps.getD w.r1 []) && memNatList w.q1 (supps.getD w.r2 []) &&
+  memNatList w.q2 (supps.getD w.r2 []) && memNatList w.q2 (supps.getD w.r3 []) &&
+  memNatList w.q3 (supps.getD w.r3 []) && memNatList w.q3 (supps.getD w.r0 [])
+
+private theorem mem_getElem_of_memNatList_getD {supps : List (List Nat)} {r q : Nat}
+    (hr : r < supps.length) (h : memNatList q (supps.getD r []) = true) :
+    q ∈ supps[r] := by
+  have hget : supps.getD r [] = supps[r] := by simp [List.getD, hr]
+  rw [hget] at h
+  exact mem_of_memNatList h
+
+/-- Soundness of `checkCycle8Sparse`: a passing Boolean check yields `IsCycle8Sparse`. -/
+theorem isCycle8Sparse_of_check {n : Nat} {supps : List (List Nat)} {w : Cycle8Witness}
+    (h : checkCycle8Sparse n supps w = true) :
+    IsCycle8Sparse n supps w := by
+  simp only [checkCycle8Sparse, Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h0, h1⟩, h2⟩, h3⟩,
+    hr01⟩, hr02⟩, hr03⟩, hr12⟩, hr13⟩, hr23⟩,
+    hq0⟩, hq1⟩, hq2⟩, hq3⟩,
+    hq01⟩, hq02⟩, hq03⟩, hq12⟩, hq13⟩, hq23⟩,
+    he0⟩, he1⟩, he2⟩, he3⟩, he4⟩, he5⟩, he6⟩, he7⟩
+  exact ⟨h0, h1, h2, h3,
+    hr01, hr02, hr03, hr12, hr13, hr23,
+    hq0, hq1, hq2, hq3,
+    hq01, hq02, hq03, hq12, hq13, hq23,
+    mem_getElem_of_memNatList_getD h0 he0,
+    mem_getElem_of_memNatList_getD h1 he1,
+    mem_getElem_of_memNatList_getD h1 he2,
+    mem_getElem_of_memNatList_getD h2 he3,
+    mem_getElem_of_memNatList_getD h2 he4,
+    mem_getElem_of_memNatList_getD h3 he5,
+    mem_getElem_of_memNatList_getD h3 he6,
+    mem_getElem_of_memNatList_getD h0 he7⟩
+
+/-- **Pure-Kernel Exact Tanner Girth = 8 Theorem**:
+    Combines zero 4-cycles, zero 6-cycles, and an explicit verified 8-cycle witness
+    to prove `GirthEq8 n supps`. -/
+theorem girthEq8_of_sparse {n : Nat} {supps : List (List Nat)} {w : Cycle8Witness}
+    (h4s : checkNo4CyclesSparse n supps = true)
+    (h6s : checkNo6CyclesSparse supps = true)
+    (h8s : checkCycle8Sparse n supps w = true) :
+    GirthEq8 n supps :=
+  ⟨girthGe8_of_sparse h4s h6s, ⟨w, isCycle8Sparse_of_check h8s⟩⟩
+
 end QLDPC

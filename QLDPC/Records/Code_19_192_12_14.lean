@@ -137,4 +137,24 @@ private theorem check_c6Z : checkNo6CyclesSparse hzSupps = true := by decide
 theorem girth_Z_ge_8 : GirthGe8 n hz :=
   girthGe8_of_sparse check_c4Z check_c6Z
 
+/-- Explicit 8-cycle witness on `H_X`: `r0=0 — q0=0 — r1=4 — q1=4 — r2=8 — q2=99 — r3=29 — q3=116 — r0=0`. -/
+def cycle8X : Cycle8Witness := ⟨0, 4, 8, 29, 0, 4, 99, 116⟩
+
+/-- Explicit 8-cycle witness on `H_Z`: `r0=0 — q0=0 — r1=20 — q1=20 — r2=40 — q2=1 — r3=23 — q3=28 — r0=0`. -/
+def cycle8Z : Cycle8Witness := ⟨0, 20, 40, 23, 0, 20, 1, 28⟩
+
+private theorem check_c8X : checkCycle8Sparse n hxSupps cycle8X = true := by decide
+
+/-- Pure-kernel proof of EXACT Tanner girth equality `g_X = 8` on `[[192, 12, 14]]`
+    (zero 4-cycles, zero 6-cycles, and explicit verified 8-cycle `cycle8X`). -/
+theorem girth_X_eq_8 : GirthEq8 n hxSupps :=
+  girthEq8_of_sparse check_c4X check_c6X check_c8X
+
+private theorem check_c8Z : checkCycle8Sparse n hzSupps cycle8Z = true := by decide
+
+/-- Pure-kernel proof of EXACT Tanner girth equality `g_Z = 8` on `[[192, 12, 14]]`
+    (zero 4-cycles, zero 6-cycles, and explicit verified 8-cycle `cycle8Z`). -/
+theorem girth_Z_eq_8 : GirthEq8 n hzSupps :=
+  girthEq8_of_sparse check_c4Z check_c6Z check_c8Z
+
 end QLDPC.Records.Code_19_192_12_14
