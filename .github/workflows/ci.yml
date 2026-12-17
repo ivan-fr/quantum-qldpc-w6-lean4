@@ -1,0 +1,148 @@
+name: CI — 4-Way Exact Verification & Paper Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python:
+    name: Chain 4 — Python 3 Sync, SHA-256 & Paper Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA-256 manifests, 3-way sync, exact DFS (18 codes) & LaTeX sync
+        run: python3 python/verify_qldpc_json.py --check-paper paper/Hardware_QLDPC_W6_Lean4.tex
+
+  c99:
+    name: Chain 2 — Strict C99 Exact Alist Prover & 8-Case Tamper Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile strict C99 verifier (-Wall -Wextra -Werror, zero floats)
+        run: gcc -std=c99 -O2 -Wall -Wextra -Werror c99/verify_qldpc_alist.c -o /tmp/verify_qldpc_alist
+      - name: Exact distance verification of all 25 .alist codes (default zero-symmetry mode)
+        run: /tmp/verify_qldpc_alist --all alist
+      - name: Exact distance verification of all 25 .alist codes (verified-orbit mode)
+        run: /tmp/verify_qldpc_alist --all alist --orbits
+      - name: Run 8-case adversarial negative tamper test suite
+        run: python3 python/test_c99_negative.py /tmp/verify_qldpc_alist alist
+
+  julia:
+    name: Chain 3 — Pure-Stdlib Julia Direct-Lean Verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - name: Verify all 25 Lean records directly in Julia (zero JSON, zero external pkgs)
+        run: julia julia/verify_qldpc_lean.jl
+
+  lean:
+    name: Chain 1 — Pure-Kernel Lean 4.37.0 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          $HOME/.elan/bin/elan toolchain install leanprover/lean4:v4.37.0
+      - name: Nested-comment-aware forbidden token scan
+        run: |
+          python3 - << 'EOF'
+          import glob, re, sys
+
+          def strip_lean_comments(src: str) -> str:
+              out = []
+              i, n, depth = 0, len(src), 0
+              in_str = False
+              while i < n:
+                  if depth == 0 and not in_str and src[i:i+2] == '--':
+                      while i < n and src[i] != '\n':
+                          i += 1
+                      continue
+                  if not in_str and src[i:i+2] == '/-':
+                      depth += 1
+                      i += 2
+                      continue
+                  if depth > 0 and src[i:i+2] == '-/':
+                      depth -= 1
+                      i += 2
+                      continue
+                  if depth == 0:
+                      ch = src[i]
+                      if ch == '"' and (i == 0 or src[i-1] != '\\'):
+                          in_str = not in_str
+                      out.append(ch)
+                  i += 1
+              return "".join(out)
+
+          forbidden = [
+              r"\bsorry\b", r"\badmit\b", r"\baxiom\b",
+              r"\bnative_decide\b", r"\bbv_decide\b",
+              r"\bunsafe\b", r"\bimplemented_by\b",
+              r"\bmaxHeartbeats\b", r"\bmaxRecDepth\b",
+          ]
+          files = sorted(glob.glob("QLDPC/**/*.lean", recursive=True) + ["QLDPC.lean"])
+          bad = []
+          for p in files:
+              code = strip_lean_comments(open(p).read())
+              for pat in forbidden:
+                  if re.search(pat, code):
+                      bad.append((p, pat))
+          if bad:
+              print("FORBIDDEN TOKENS FOUND:", bad)
+              sys.exit(1)
+          print(f"[PASS] Scanned {len(files)} Lean files: 0 forbidden tokens.")
+          EOF
+      - name: Build full pure-kernel Lean 4.37.0 library (0 errors, 0 warnings)
+        run: lake build
+      - name: Audit #print axioms (multi-line regex whitelist)
+        run: |
+          lake env lean QLDPC/Audit.lean > /tmp/audit.txt
+          python3 - << 'EOF'
+          import re, sys
+
+          txt = open("/tmp/audit.txt").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          entries = re.findall(
+              r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]",
+              txt,
+              flags=re.MULTILINE | re.DOTALL,
+          )
+          assert len(entries) >= 190, f"Expected >= 190 audited theorems, found {len(entries)}"
+          bad = []
+          for name, ax_str in entries:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              extra = axs - allowed
+              if extra:
+                  bad.append((name, sorted(extra)))
+          if bad:
+              print("NON-STANDARD AXIOMS FOUND:", bad)
+              sys.exit(1)
+          print(f"[PASS] Multi-line #print axioms audit passed on {len(entries)} theorems (strictly {sorted(allowed)}).")
+          EOF
+
+  paper:
+    name: Publication-Grade AMS LaTeX Paper Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live + Latin Modern
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-science lmodern
+      - name: Compile Hardware_QLDPC_W6_Lean4.tex (2 passes pdflatex)
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error Hardware_QLDPC_W6_Lean4.tex
+          pdflatex -interaction=nonstopmode -halt-on-error Hardware_QLDPC_W6_Lean4.tex
+          test -s Hardware_QLDPC_W6_Lean4.pdf

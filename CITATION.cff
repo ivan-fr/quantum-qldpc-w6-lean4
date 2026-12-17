@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Hardware-Ready Strict Weight-6 CSS Quantum LDPC Codes: Exact Distance Certification and Pure-Kernel Lean 4 Formalization"
+message: "If you use these verified strict weight-6 CSS qLDPC codes, exact distance certificates, or Lean 4 formal proofs, please cite this work."
+type: software
+version: "1.0.0"
+date-released: "2026-12-17"
+authors:
+  - family-names: "Bešević"
+    given-names: "Ivan"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0004-4124-1465"
+    email: "b.ivan.fr@gmail.com"
+license: MIT
+keywords:
+  - quantum error correction
+  - quantum LDPC codes
+  - CSS codes
+  - exact minimum distance
+  - Lean 4
+  - formal verification

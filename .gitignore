@@ -1,0 +1,40 @@
+# Build artifacts
+.lake/
+build/
+*.olean
+*.ilean
+*.c
+!c99/*.c
+c99/verify_qldpc_alist
+*.o
+*.out
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/page-*.png
+paper/fig-*.png
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+*.swp
+
+# Proprietary local engines / experiments (never commit)
+rust/
+engine/
+private/
+search/
+scratch/
+tuning/
+benchmarks/
+*.local.*

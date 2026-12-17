@@ -1,0 +1,6 @@
+name = "quantum_qldpc_w6"
+version = "1.0.0"
+defaultTargets = ["QLDPC"]
+
+[[lean_lib]]
+name = "QLDPC"
